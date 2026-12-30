@@ -281,25 +281,6 @@
         "gewicht_zekerheid": "eigen opgave",
         "houtsoort": "Vurenhout",
         "plankdikte_mm": null
-      },
-      {
-        "sku": "EP-KRDKD",
-        "naam": "Ronde picknicktafel voor kleuters Jimmy (120 x 120 cm) KING®",
-        "namen": {
-          "nl": "Ronde picknicktafel voor kleuters Jimmy (120 x 120 cm) KING®",
-          "en": "Round picnic table for toddlers Jimmy (120 x 120 cm) KING®",
-          "fr": "Table de pique-nique ronde pour tout-petits Jimmy (120 x 120 cm) KING®",
-          "de": "Runder Jimmy-Picknicktisch für Kleinkinder (120 x 120 cm)"
-        },
-        "maat": {
-          "l": 120,
-          "bron": "rankforge product_cache",
-          "zekerheid": "onvolledig"
-        },
-        "gewicht_kg": 20,
-        "gewicht_zekerheid": "eigen opgave",
-        "houtsoort": "Vurenhout",
-        "plankdikte_mm": null
       }
     ],
     "teak": [

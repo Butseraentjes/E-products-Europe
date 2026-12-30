@@ -34,7 +34,7 @@ const LIJNEN = [
   },
   {
     id: 'kinder',
-    skus: ['EP-KKD140', 'EP-KKD90', 'EP-KKVKDECO', 'EP-KRDKD'],
+    skus: ['EP-KKD140', 'EP-KKD90', 'EP-KKVKDECO'],
   },
   {
     id: 'teak',
