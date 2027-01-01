@@ -55,7 +55,8 @@ const stadVan = (f) => f.adres[1].replace(/^\S+\s+/, '');
 const LOCALE = { nl: 'nl-BE', fr: 'fr-BE', de: 'de-DE', en: 'en-GB' };
 const getal = (n, taal) => new Intl.NumberFormat(LOCALE[taal]).format(n);
 const datum = (iso, taal) =>
-  new Intl.DateTimeFormat(LOCALE[taal], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
+  new Intl.DateTimeFormat(LOCALE[taal], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00`))
+    .replace(/^1 (?=\S)/, taal === 'fr' ? '1er ' : '1 ');
 const F = groep.feiten;
 // Stempel achter stijl en script, zodat een bezoeker na een wijziging nooit een oude versie ziet.
 const stempel = (pad) => createHash('sha1').update(readFileSync(join(WORTEL, pad))).digest('hex').slice(0, 8);
