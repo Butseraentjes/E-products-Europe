@@ -25,8 +25,8 @@ export function maakDiensten(h) {
 
   const prijs = (n, taal) => (taal === 'nl' ? `€ ${n}` : taal === 'en' ? `€${n}` : `${n} €`);
   const VARS = { ...D.reel, ...D.week, jaar: F.actief_sinds, n: N, uur: UUR };
-  // een bedrag breekt nooit af tussen het getal en het euroteken
-  const vast = (s) => s.replace(/€ (?=\d)/g, '€&nbsp;').replace(/(\d) €/g, '$1&nbsp;€');
+  // een bedrag breekt nooit af voor het euroteken, en Frans nooit voor ? ! : ; of »
+  const vast = (s) => s.replace(/€ (?=\d)/g, '€&nbsp;').replace(/(\d) €/g, '$1&nbsp;€').replace(/ (?=[?!:;»])/g, '&nbsp;').replace(/« /g, '«&nbsp;');
   const tt = (k, taal, extra) => vast(esc(t(k, taal, { ...VARS, ...extra })));
   const naarVraag = (taal, dienst) => `${url(taal, 'contact')}${dienst ? `?dienst=${dienst}` : ''}`;
   const pijlknop = (href, tekst, soort = 'inkt', extern = false) =>
@@ -350,6 +350,7 @@ ${werkBlok(taal)}
 
   <section class="bijsturen">
     <h2 class="kop-l">${tt('bij.kop', taal)}</h2>
+    <p class="lood">${tt('bij.lood', taal)}</p>
     <dl class="bijsturen__lijst">
       ${[1, 2, 3].map((n) => `<div class="op"><dt>${tt(`bij.${n}.kop`, taal)}</dt><dd>${tt(`bij.${n}.tekst`, taal)}</dd><dd class="bijsturen__wat">${tt(`bij.${n}.wat`, taal)}</dd></div>`).join('\n      ')}
     </dl>

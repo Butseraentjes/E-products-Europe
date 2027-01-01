@@ -156,6 +156,12 @@ export const TD = {
   'aanbod.week.knop': v('Vraag uw prijs', 'Demander un prix', 'Preis anfragen', 'Ask for a price'),
 
   'bij.kop': v('En als er iets niet klopt?', 'Et si quelque chose ne va pas ?', 'Und wenn etwas nicht stimmt?', 'And if something is not right?'),
+  'bij.lood': v(
+    'Omdat u eerst het idee en een startbeeld goedkeurt, zit de film meestal meteen goed. Klopt er toch iets niet, dan lossen we dat snel op.',
+    'Comme vous validez d’abord l’idée et une image de départ, le film est généralement bon du premier coup. Si quelque chose ne va pas malgré tout, nous le corrigeons rapidement.',
+    'Weil Sie zuerst die Idee und ein Startbild freigeben, passt der Film meistens auf Anhieb. Stimmt doch einmal etwas nicht, beheben wir das schnell.',
+    'Because you approve the idea and an opening image first, the film is usually right the first time. If something is still not right, we fix it quickly.'
+  ),
   'bij.1.kop': v('Een fout van ons', 'Une erreur de notre part', 'Ein Fehler von uns', 'Our mistake'),
   'bij.1.tekst': v('Een verkeerd logo, een schrijffout, een product dat er anders uitziet dan het uwe.', 'Un mauvais logo, une faute d’orthographe, un produit qui ne ressemble pas au vôtre.', 'Ein falsches Logo, ein Schreibfehler, ein Produkt, das anders aussieht als Ihres.', 'A wrong logo, a spelling mistake, a product that does not look like yours.'),
   'bij.1.wat': v('Herstellen we altijd gratis', 'Toujours corrigée gratuitement', 'Beheben wir immer kostenlos', 'Always fixed free of charge'),
