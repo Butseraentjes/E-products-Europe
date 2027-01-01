@@ -1110,7 +1110,7 @@ cpSync(join(WORTEL, 'src/diensten.js'), join(UIT, 'diensten.js'));
 cpSync(join(WORTEL, 'src/wereld'), join(UIT, 'wereld'), { recursive: true });
 // Alleen films die getoond mogen worden; wat op toestemming wacht, gaat niet mee.
 for (const r of diensten.REELS)
-  for (const s of ['.mp4', '-kort.mp4', '.webp']) cpSync(join(diensten.bronmap(r), r.id + s), join(UIT, 'reels', r.id + s));
+  for (const s of diensten.FILMDELEN) cpSync(join(diensten.bronmap(r), r.id + s), join(UIT, 'reels', r.id + s));
 cpSync(join(WORTEL, 'src/reels/deelbeeld.jpg'), join(UIT, 'reels/deelbeeld.jpg'));
 
 // Het merkteken als icoon: dezelfde jaarringen als in de kop.

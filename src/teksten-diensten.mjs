@@ -132,7 +132,6 @@ export const TD = {
   'reels.knop2': v('Bekijk de voorbeelden', 'Voir les exemples', 'Beispiele ansehen', 'See the examples'),
   'reels.wall.kop': v('Kijk maar.', 'Jugez vous-même.', 'Sehen Sie selbst.', 'See for yourself.'),
   'reels.wall.tekst': v('Tik op een film om hem helemaal te zien, met geluid.', 'Touchez un film pour le voir en entier, avec le son.', 'Tippen Sie auf einen Film, um ihn ganz zu sehen, mit Ton.', 'Tap a film to watch it in full, with sound.'),
-  'reels.klant': v('Voor een klant', 'Pour un client', 'Für einen Kunden', 'For a client'),
   'reel.speel': v('Speel “{titel}” af met geluid', 'Lire « {titel} » avec le son', '„{titel}“ mit Ton abspielen', 'Play “{titel}” with sound'),
   'reel.sluit': v('Sluiten', 'Fermer', 'Schließen', 'Close'),
   'reel.vorige': v('Vorige films', 'Films précédents', 'Vorherige Filme', 'Previous films'),

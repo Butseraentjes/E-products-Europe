@@ -47,7 +47,7 @@ node scripts/voorbeeld.mjs     # http://localhost:8788/nl/
 | wat | waar |
 |---|---|
 | prijs van een reel (eerste, volgende, extra ronde), prijs per maand, pixels, aantal rondes, prijs van de 3D-stad | `data/diensten.json` (overal tegelijk, ook in de voorwaarden) |
-| films toevoegen | `data/reels.json` + drie bestanden in `src/reels/`: `<id>.mp4` (720 × 1280), `<id>-kort.mp4` (6 s, zonder geluid, 360 × 640), `<id>.webp` |
+| films toevoegen | `data/reels.json` + vier bestanden in `src/reels/`: `<id>.mp4` (het origineel, niet opnieuw samenpersen), `<id>-kort.mp4` (6 s, zonder geluid, 720 × 1280), `<id>-smal.mp4` (idem voor gsm, 540 × 960), `<id>.webp` |
 | teksten van start, reels, 3D, contact | `src/teksten-diensten.mjs` |
 | voorwaarden en privacy | `src/voorwaarden.mjs` (verhoog `VERSIE`) |
 

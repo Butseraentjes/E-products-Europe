@@ -16,11 +16,13 @@ export function maakDiensten(h) {
   const MET_WACHT = process.env.EPEUROPE_MET_WACHT === '1';
   const bronmap = (r) => join(WORTEL, r.wacht ? 'src/reels-wacht' : 'src/reels');
   const WACHT = MET_WACHT && existsSync(join(WORTEL, 'src/reels-wacht/reels.json')) ? lees('src/reels-wacht/reels.json').reels : [];
-  const REELS = [...R.reels, ...WACHT];
+  // Klantfilms staan gewoon tussen de onze; `plek` zegt waar (0 = vooraan).
+  const REELS = [...R.reels];
+  for (const r of WACHT) REELS.splice(r.plek ?? REELS.length, 0, r);
   const reel = (id) => REELS.find((r) => r.id === id);
   const EIGEN = REELS.filter((r) => !r.klant);
-  const KLANT = REELS.filter((r) => r.klant);
-  for (const r of REELS) for (const s of ['.mp4', '-kort.mp4', '.webp'])
+  const FILMDELEN = ['.mp4', '-kort.mp4', '-smal.mp4', '.webp'];
+  for (const r of REELS) for (const s of FILMDELEN)
     if (!existsSync(join(bronmap(r), r.id + s))) throw new Error(`Filmbestand ontbreekt: ${r.id}${s}`);
 
   const prijs = (n, taal) => (taal === 'nl' ? `€ ${n}` : taal === 'en' ? `€${n}` : `${n} €`);
@@ -37,13 +39,13 @@ export function maakDiensten(h) {
 
   const gsm = (r, taal, { klasse = '', meteen = false } = {}) => `<div class="gsm${klasse ? ` ${klasse}` : ''}">
             <img src="/reels/${r.id}.webp" width="720" height="1280" alt="${esc(`${r.titel[taal]}: ${r.wat[taal]}`)}" decoding="async"${meteen ? ' fetchpriority="high"' : ' loading="lazy"'}>
-            <video muted loop playsinline preload="none" data-loop="/reels/${r.id}-kort.mp4" aria-hidden="true" tabindex="-1"></video>
+            <video muted loop playsinline preload="none" data-loop="/reels/${r.id}-kort.mp4" data-loop-smal="/reels/${r.id}-smal.mp4" aria-hidden="true" tabindex="-1"></video>
           </div>`;
 
   const filmkaart = (r, taal) => `<li class="filmkaart">
           <a class="filmkaart__knop" href="/reels/${r.id}.mp4" data-film="/reels/${r.id}.mp4" data-beeld="/reels/${r.id}.webp" data-titel="${esc(r.titel[taal])}" data-wat="${esc(r.wat[taal])}" aria-label="${tt('reel.speel', taal, { titel: r.titel[taal] })}">
             <img src="/reels/${r.id}.webp" width="720" height="1280" alt="" loading="lazy" decoding="async">
-            <video muted loop playsinline preload="none" data-loop="/reels/${r.id}-kort.mp4" aria-hidden="true" tabindex="-1"></video>
+            <video muted loop playsinline preload="none" data-loop="/reels/${r.id}-kort.mp4" data-loop-smal="/reels/${r.id}-smal.mp4" aria-hidden="true" tabindex="-1"></video>
             <span class="filmkaart__speel">${speel}<span>0:${String(r.sec).padStart(2, '0')}</span></span>
           </a>
           <p class="filmkaart__titel">${esc(r.titel[taal])}</p>
@@ -312,15 +314,10 @@ ${vraagBlok(taal, { rechts: mailregel(taal) })}${script(taal, true)}`;
       <h2 class="kop-l">${tt('reels.wall.kop', taal)}</h2>
       <p class="lood">${tt('reels.wall.tekst', taal)}</p>
     </div></div>
-    <ul class="filmraster">
-        ${EIGEN.map((r) => filmkaart(r, taal)).join('\n        ')}
+    <ul class="filmraster${REELS.length % 5 === 0 ? ' filmraster--vijf' : ''}">
+        ${REELS.map((r) => filmkaart(r, taal)).join('\n        ')}
     </ul>
-    ${KLANT.length ? `<div class="klantfilms">
-      <h3 class="kop-m">${tt('reels.klant', taal)}</h3>
-      <ul class="filmraster">
-        ${KLANT.map((r) => filmkaart(r, taal)).join('\n        ')}
-      </ul>
-    </div>` : `<p class="filmband__klant">${tt('reels.linde', taal)}</p>`}
+    ${REELS.some((r) => r.klant) ? '' : `<p class="filmband__klant">${tt('reels.linde', taal)}</p>`}
   </section>
 
 ${werkBlok(taal)}
@@ -505,7 +502,7 @@ ${vraagBlok(taal, { dienst: 'wereld', titel: 'vraag.kop.wereld', vb: 'vraag.beri
   }
 
   return {
-    REELS, bronmap,
+    REELS, FILMDELEN, bronmap,
     bouwers: {
       start: startPagina, reels: reelsPagina, wereld: wereldPagina, contact: contactPagina,
       voorwaarden: (taal) => tekstPagina(taal, 'voorwaarden', 'vw', VOORWAARDEN),
