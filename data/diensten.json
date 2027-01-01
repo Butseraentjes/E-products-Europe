@@ -2,10 +2,9 @@
   "_uitleg": "De diensten van het servicecenter: wat ze kosten en wat erin zit. De teksten staan in src/teksten-diensten.mjs, de voorwaarden in src/voorwaarden.mjs. Wijzigt hier een cijfer, dan verandert het overal op de site.",
   "volgorde": ["reel", "week", "wereld", "web"],
   "reel": {
-    "eerste": 175,
     "prijs": 100,
     "rondeprijs": 35,
-    "_prijs": "Peter, 1 jan 2027: eerste reel 175 euro (modellen inbegrepen), elke volgende 100 euro, extra ronde bijsturen 35 euro. Wij vermelden 'excl. btw' omdat de dienst voor bedrijven is.",
+    "_prijs": "Peter, 1 jan 2027: elke reel 100 euro, ook de eerste (modellen daarbij inbegrepen), zonder tijdelijke actie. Extra ronde bijsturen 35 euro. Wij vermelden 'excl. btw' omdat de dienst voor bedrijven is.",
     "breed": 720,
     "hoog": 1280,
     "van": 10,
@@ -14,11 +13,6 @@
     "rondes": 1,
     "dagen": 7,
     "_afspraken": "modellen, rondes en dagen: voorstel van 1 jan 2027, zie PLAN-SERVICECENTER.md punt 6"
-  },
-  "actie": {
-    "prijs": 87.5,
-    "tot": "2027-01-31",
-    "_actie": "Peter, 1 jan 2027: in januari 2027 de eerste reel aan halve prijs. De dag na 'tot' toont de site vanzelf weer de gewone prijs (middernacht, Belgische tijd). De korting is echt: daarna geldt reel.eerste. Niet verlengen zonder na te denken, anders is het geen actie meer."
   },
   "week": {
     "weekprijs": 595,

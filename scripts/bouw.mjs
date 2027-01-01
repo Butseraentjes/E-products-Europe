@@ -118,14 +118,6 @@ function taalTekst(w, taal) {
 
 // ── de pagina-omhulling ─────────────────────────────────────────────────────
 
-// De actie stopt vanzelf: de dag na `tot`, om middernacht in België, valt de klasse 'actie' weg.
-const ACTIE = lees('data/diensten.json').actie;
-const ACTIE_EINDE = (() => {
-  const d = new Date(`${ACTIE.tot}T12:00:00Z`);
-  const uur = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', hour: '2-digit', hour12: false }).format(d)) - 12;
-  return Date.parse(`${ACTIE.tot}T00:00:00Z`) + (24 - uur) * 3600e3;
-})();
-
 function pagina({ taal, paginaId, titel, meta, inhoud, extraHoofd = '', ogBeeld = '', los = '' }) {
   // `los`: een pagina in één taal met een eigen adres (vergelijking); de talen wijzen dan naar paginaId.
   const eigen = los || url(taal, paginaId);
@@ -174,7 +166,7 @@ ${hreflang}
   <link rel="stylesheet" href="/stijl.css?v=${stempel('src/stijl.css')}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="msvalidate.01" content="72A0E590C5D434F652C1E4256F2B418C">
-  <script>document.documentElement.className += ' js' + (Date.now() < ${ACTIE_EINDE} ? ' actie' : '');</script>
+  <script>document.documentElement.className += ' js';</script>
 ${extraHoofd}</head>
 <body>
   <header class="kop">

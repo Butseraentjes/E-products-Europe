@@ -12,7 +12,7 @@ staat in `PLAN-SERVICECENTER.md`.
 
 ## Waarvoor deze site dient
 
-1. **Diensten verkopen** — reels (vaste prijs per film, geen abonnement; prijzen en tijdelijke actie in `data/diensten.json`), elke week een reel, 3D-werelden en websites,
+1. **Diensten verkopen** — reels (vaste prijs per film, geen abonnement; prijzen in `data/diensten.json`), elke week een reel, 3D-werelden en websites,
    voor klanten in België, Nederland, Duitsland en Frankrijk. Op elke dienstenpagina staat
    hetzelfde korte formulier.
 2. **De zakelijke balie voor meubelen** — een offerteformulier dat op het land van de klant
@@ -46,7 +46,7 @@ node scripts/voorbeeld.mjs     # http://localhost:8788/nl/
 
 | wat | waar |
 |---|---|
-| prijs van een reel (eerste, volgende, extra ronde), prijs per maand, pixels, aantal rondes, prijs van de 3D-stad | `data/diensten.json` (overal tegelijk, ook in de voorwaarden) |
+| prijs van een reel en van een extra ronde, prijs per maand, pixels, aantal rondes, prijs van de 3D-stad | `data/diensten.json` (overal tegelijk, ook in de voorwaarden) |
 | films toevoegen | `data/reels.json` + vier bestanden in `src/reels/`: `<id>.mp4` (het origineel, niet opnieuw samenpersen), `<id>-kort.mp4` (6 s, zonder geluid, 720 × 1280), `<id>-smal.mp4` (idem voor gsm, 540 × 960), `<id>.webp` |
 | teksten van start, reels, 3D, contact | `src/teksten-diensten.mjs` |
 | voorwaarden en privacy | `src/voorwaarden.mjs` (verhoog `VERSIE`) |

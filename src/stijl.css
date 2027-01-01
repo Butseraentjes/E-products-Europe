@@ -643,12 +643,6 @@ video[data-loop].speelt { opacity: 1; }
 .markt__balk:hover .markt__bedrag { opacity: 1; }
 .markt__beeld figcaption { margin-top: 16px; max-width: 78ch; font-size: 15px; line-height: 1.5; color: var(--zacht); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-html:not(.actie) .alleen-actie, html.actie .alleen-gewoon { display: none !important; }
-.prijsgroot.alleen-actie { flex-wrap: wrap; gap: 10px 16px; }
-.prijsgroot.alleen-actie .prijsgroot__bij { flex: 1 1 210px; }
-.prijsgroot.alleen-actie .prijsgroot__bij strong { white-space: normal; }
-.filmband__kop .prijsgroot.alleen-actie { max-width: 560px; }
-.prijsgroot__getal sup { font-size: .42em; letter-spacing: -.02em; vertical-align: baseline; position: relative; top: -.95em; margin-left: .12em; }
 .aanbodkaart--een { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
 .aanbodkaart--een > div { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .aanbodkaart--een .vinklijst { margin: 0; }
@@ -666,7 +660,6 @@ html:not(.actie) .alleen-actie, html.actie .alleen-gewoon { display: none !impor
 .bon__regels li, .bon__totaal { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
 .bon__regels li { padding: 3px 0; }
 .bon__regels li > :last-child, .bon__totaal > :not(:first-child) { white-space: nowrap; }
-.bon .bon__actie { background: var(--amber); font-weight: 600; margin: 8px -10px 0; padding: 7px 10px; border-radius: 6px; }
 .bon .bon__totaal { border-top: 2px dashed var(--lijn2); padding-top: 16px; font-weight: 600; font-size: 20px; }
 .bon__totaal > :not(:first-child) { font-family: var(--sans); font-stretch: 118%; font-weight: 820; font-size: clamp(38px, 3.6vw, 50px); line-height: 1; letter-spacing: -.045em; }
 .bon .bon__voet { margin-top: 16px; font-size: 14px; color: var(--zacht); }
@@ -868,8 +861,6 @@ html:not(.actie) .alleen-actie, html.actie .alleen-gewoon { display: none !impor
   .markt__bedrag { font-size: 13px; padding: 0; }
   .markt__bedrag small { font-size: 13px; }
   .markt__balk--top .markt__bedrag, .markt__balk--midden .markt__bedrag { left: auto; right: 0; transform: none; text-align: right; }
-  .markt__balk--eerst .markt__bedrag { left: auto; right: -2px; transform: none; }
-  .markt__balk--dan .markt__bedrag { left: -2px; transform: none; }
   .filmband__kop, .filmband__voet, .filmband .filmraster, .filmband__klant, .aanbod { padding-left: 16px; padding-right: 16px; }
   .filmband { padding: 64px 0 60px; }
   .balie h1 { font-size: clamp(40px, 12.4vw, 56px); }
@@ -909,6 +900,7 @@ html:not(.actie) .alleen-actie, html.actie .alleen-gewoon { display: none !impor
   .bijsturen__wat { text-align: left; }
   .vraagband__in { padding-top: 56px; padding-bottom: 56px; }
   .vraagband .aanvraag { padding: 20px 18px; border-radius: 24px; }
+  .prijsgroot { flex-wrap: wrap; gap: 8px 16px; }
   .prijsgroot__getal { font-size: 68px; }
   .prijsgroot__getal--woord { font-size: 34px; }
   .aanbodkaart .prijsgroot { min-height: 0; flex-wrap: wrap; gap: 6px 12px; }
