@@ -8,6 +8,7 @@ export function maakDiensten(h) {
   const { WORTEL, SITE, API_BASIS, lees, groep, WINKELS, N, F, t, land, esc, url, pagina, img, ICOON, balk, schot, MATEN, beeld, beeldAlt, winkel, firma, getal, datum, organisatieLd, zakband } = h;
   const D = lees('data/diensten.json');
   const R = lees('data/reels.json');
+  const MARKT = lees('data/marktprijzen.json');
   const MAIL = groep.koepel.contact;
   const UUR = F.antwoord_uren;
 
@@ -25,11 +26,23 @@ export function maakDiensten(h) {
   for (const r of REELS) for (const s of FILMDELEN)
     if (!existsSync(join(bronmap(r), r.id + s))) throw new Error(`Filmbestand ontbreekt: ${r.id}${s}`);
 
-  const prijs = (n, taal) => (taal === 'nl' ? `€ ${n}` : taal === 'en' ? `€${n}` : `${n} €`);
+  // 2500 → 2.500, 87.5 → 87,50, telkens zoals de taal het schrijft
+  const cijfer = (n, taal) => {
+    const [heel, cent] = (Number.isInteger(n) ? String(n) : n.toFixed(2)).split('.');
+    return heel.replace(/\B(?=(\d{3})+$)/g, { nl: '.', de: '.', en: ',', fr: '\u202f' }[taal]) + (cent ? (taal === 'en' ? '.' : ',') + cent : '');
+  };
+  const teken = (s, taal) => (taal === 'nl' ? `€ ${s}` : taal === 'en' ? `€${s}` : `${s} €`);
+  const prijs = (n, taal) => teken(cijfer(n, taal), taal);
   const VARS = { ...D.reel, ...D.week, jaar: F.actief_sinds, n: N, uur: UUR };
+  const A = D.actie;
+  if (A.prijs * 2 !== D.reel.eerste) throw new Error('actie: "halve prijs" klopt niet met reel.eerste');
+  const ERNA = new Date(Date.parse(`${A.tot}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
+  const actieVars = (taal) => ({ actie: cijfer(A.prijs, taal), totdag: datum(A.tot, taal), erna: datum(ERNA, taal) });
+  // Twee versies naast elkaar; een klasse op <html> beslist welke u ziet (zie ACTIE_EINDE in bouw.mjs).
+  const wissel = (actie, gewoon, tag = 'span') => `<${tag} class="alleen-actie">${actie}</${tag}><${tag} class="alleen-gewoon">${gewoon}</${tag}>`;
   // een bedrag breekt nooit af voor het euroteken, en Frans nooit voor ? ! : ; of »
   const vast = (s) => s.replace(/€ (?=\d)/g, '€&nbsp;').replace(/(\d) €/g, '$1&nbsp;€').replace(/ (?=[?!:;»])/g, '&nbsp;').replace(/« /g, '«&nbsp;');
-  const tt = (k, taal, extra) => vast(esc(t(k, taal, { ...VARS, ...extra })));
+  const tt = (k, taal, extra) => vast(esc(t(k, taal, { ...VARS, ...actieVars(taal), ...extra })));
   const naarVraag = (taal, dienst) => `${url(taal, 'contact')}${dienst ? `?dienst=${dienst}` : ''}`;
   const pijlknop = (href, tekst, soort = 'inkt', extern = false) =>
     `<a class="knop knop--${soort}" href="${href}"${extern ? ' rel="noopener"' : ''}>${esc(tekst)} ${ICOON.pijl}</a>`;
@@ -145,19 +158,21 @@ export function maakDiensten(h) {
   </section>
 `;
 
-  const prijsgroot = (taal) => `<p class="prijsgroot"><span class="prijsgroot__getal">${prijs(D.reel.eerste, taal)}</span><span class="prijsgroot__bij">${tt('prijs.eerste', taal)}<br><strong>${tt('prijs.daarna', taal)}</strong><br><small>${tt('prijs.excl', taal)}</small></span></p>`;
-  const prijsweek = (taal) => `<p class="prijsgroot prijsgroot--week"><span class="prijsgroot__getal"><small>${tt('prijs.vanaf', taal)}</small>${prijs(D.week.weekprijs, taal)}</span><span class="prijsgroot__bij">${tt('prijs.permaand', taal)}<br><small>${tt('prijs.excl', taal)}</small></span></p>`;
+  // centen klein naast het grote bedrag, zoals op een prijskaartje
+  const kaartje = (n, taal) => { const [heel, cent] = cijfer(n, taal).split(/[.,](?=\d\d$)/); return cent ? `<span class="vh">${vast(prijs(n, taal))}</span><span aria-hidden="true">${vast(teken(`${heel}<sup>${cent}</sup>`, taal).replace(/<\/sup> €/, '</sup>&nbsp;€'))}</span>` : vast(prijs(n, taal)); };
+  const prijsgroot = (taal) => `<p class="prijsgroot alleen-actie"><span class="prijsgroot__getal">${kaartje(A.prijs, taal)}</span><span class="prijsgroot__bij">${tt('actie.eerste', taal)}<br><strong>${tt('actie.tot', taal)}</strong><br><small>${tt('actie.erna', taal)}</small></span></p>
+      <p class="prijsgroot alleen-gewoon"><span class="prijsgroot__getal">${kaartje(D.reel.eerste, taal)}</span><span class="prijsgroot__bij">${tt('prijs.eerste', taal)}<br><strong>${tt('prijs.daarna', taal)}</strong><br><small>${tt('prijs.excl', taal)}</small></span></p>`;
 
   // ── startpagina ─────────────────────────────────────────────────────────
   function startPagina(taal) {
-    const PRIJS = { reel: prijs(D.reel.eerste, taal), week: `${t('prijs.vanaf', taal)} ${prijs(D.week.weekprijs, taal)}`, wereld: t('prijs.maat', taal), web: t('prijs.maat', taal) };
+    const PRIJS = { reel: wissel(vast(prijs(A.prijs, taal)), vast(prijs(D.reel.eerste, taal))), week: esc(`${t('prijs.vanaf', taal)} ${prijs(D.week.weekprijs, taal)}`), wereld: tt('prijs.maat', taal), web: tt('prijs.maat', taal) };
     const BIJ = { reel: t('prijs.daarna', taal, VARS), week: t('prijs.permaand', taal) };
     const MEER = { reel: url(taal, 'reels'), week: `${url(taal, 'reels')}#aanbod`, wereld: url(taal, 'wereld'), web: url(taal, 'winkels') };
     const keuzes = D.volgorde.map(
       (d, i) => `<li class="keuze">
           <button type="button" class="keuze__knop" data-keuze="${d}" aria-expanded="${i === 0}" aria-controls="podium-${d}">
             <span class="keuze__naam">${tt(`dienst.${d}`, taal)}</span>
-            <span class="keuze__prijs${BIJ[d] ? ' keuze__prijs--vast' : ''}">${esc(PRIJS[d])}</span>
+            <span class="keuze__prijs${BIJ[d] ? ' keuze__prijs--vast' : ''}">${PRIJS[d]}</span>
             <span class="keuze__kort${BIJ[d] ? ' keuze__kort--half' : ''}">${tt(`dienst.${d}.kort`, taal)}</span>${BIJ[d] ? `
             <span class="keuze__bij">${esc(BIJ[d])}</span>` : ''}
           </button>
@@ -323,26 +338,22 @@ ${vraagBlok(taal, { rechts: mailregel(taal) })}${script(taal, true)}`;
 ${werkBlok(taal)}
   <section class="aanbod" id="aanbod">
     <h2 class="kop-l">${tt('aanbod.kop', taal)}</h2>
-    <div class="aanbod__raster">
-      <article class="aanbodkaart op">
+    <article class="aanbodkaart aanbodkaart--een op">
+      <div>
         <h3>${tt('dienst.reel', taal)}</h3>
         ${prijsgroot(taal)}
         <p>${tt('aanbod.reel.tekst', taal)}</p>
-        <ul class="vinklijst">
-            ${lijst([1, 2, 6, 3, 4, 5].map((n) => `aanbod.reel.${n}`), taal, '#2E6B3E')}
-        </ul>
         ${pijlknop('#vraag', t('reels.knop', taal), 'groen')}
-      </article>
-      <article class="aanbodkaart aanbodkaart--bos op">
-        <h3>${tt('dienst.week', taal)}</h3>
-        ${prijsweek(taal)}
-        <p>${tt('aanbod.week.tekst', taal)}</p>
-        <ul class="vinklijst">
-            ${lijst([1, 2, 3, 4, 5].map((n) => `aanbod.week.${n}`), taal, '#F0A43A')}
-        </ul>
-        ${pijlknop(naarVraag(taal, 'week'), t('aanbod.week.knop', taal), 'amber')}
-      </article>
+      </div>
+      <ul class="vinklijst">
+            ${lijst([3, 1, 2, 6, 4, 5].map((n) => `aanbod.reel.${n}`), taal, '#2E6B3E')}
+      </ul>
+    </article>
+    <div class="weekstrook">
+      <p><strong>${tt('aanbod.week.vraag', taal)}</strong> ${tt('aanbod.week.zin', taal)}</p>
+      <a class="knop knop--rand" href="${naarVraag(taal, 'week')}">${tt('aanbod.week.knop', taal)}</a>
     </div>
+    <p class="aanbod__meer"><a href="${url(taal, 'prijzen')}">${tt('aanbod.alles', taal)}</a></p>
   </section>
 
   <section class="bijsturen">
@@ -374,6 +385,122 @@ ${vraagBlok(taal, { dienst: 'reel', titel: 'vraag.kop.reel', rechts: mailregel(t
       extraHoofd: ldBlok(ld), ogBeeld: '/reels/deelbeeld.jpg',
     });
   }
+
+  // Wat anderen vragen: elke balk een bedrijf, zonder namen. De onze staan er op hun plaats tussen.
+  function marktBlok(taal) {
+    const anderen = [...MARKT.los].sort((a, b) => a - b), top = anderen.at(-1), mid = (anderen.length - 1) / 2, midden = anderen[mid];
+    if (!Number.isInteger(mid) || anderen.filter((p) => p >= midden).length * 2 <= anderen.length) throw new Error('marktprijzen: oneven aantal nodig voor "meer dan de helft"');
+    const balken = (eerste, klasse) => `<ol class="markt__balken ${klasse}">
+        ${[
+          ...anderen.map((p, i) => ({ p, wie: 'markt.bedrijf', soort: i === mid ? 'midden' : p === top ? 'top' : '' })),
+          { p: D.reel.prijs, wie: 'markt.wij.volgende', soort: 'wij' }, { p: eerste, wie: 'markt.wij.eerste', soort: 'wij' },
+        ].sort((a, b) => a.p - b.p).map((b, i, alle) => {
+          const plek = b.soort !== 'wij' ? '' : alle.findIndex((x) => x.soort === 'wij') === i ? ' markt__balk--eerst' : ' markt__balk--dan';
+          return `<li class="markt__balk${b.soort ? ` markt__balk--${b.soort}` : ''}${plek}" style="--h:${(b.p / top * 100).toFixed(1)}%"><span class="vh">${tt(b.wie, taal)}: </span><span class="markt__bedrag">${b.soort === 'midden' ? `<small>${tt('markt.midden', taal)}</small> ` : ''}${vast(prijs(b.p, taal))}</span></li>`;
+        }).join('\n        ')}
+      </ol>`;
+    const extra = { aantal: anderen.length, midden: cijfer(midden, taal), datum: datum(MARKT.nagekeken, taal) };
+    return `  <section class="markt" id="vergelijken">
+    <h2 class="kop-l">${tt('markt.kop', taal)}</h2>
+    <p class="lood">${tt('markt.lood', taal, extra)} ${wissel(tt('markt.bij.actie', taal), tt('markt.bij', taal))}</p>
+    <figure class="markt__beeld op">
+      <p class="markt__sleutel"><span class="markt__wij">${tt('markt.wij', taal)}</span><span>${tt('markt.anderen', taal)}</span></p>
+      ${balken(A.prijs, 'alleen-actie')}
+      ${balken(D.reel.eerste, 'alleen-gewoon')}
+      <figcaption>${tt('markt.voet', taal, extra)}</figcaption>
+    </figure>
+  </section>
+
+`;
+  }
+
+  // ── prijzen: de eerste reel als kassabon, daaronder al de rest ──────────
+  function prijzenPagina(taal) {
+    const p = (n) => vast(prijs(n, taal));
+    const regel = (naam, bedrag, klasse = '') => `<li${klasse ? ` class="${klasse}"` : ''}><span>${naam}</span><span>${bedrag}</span></li>`;
+    const bon = `<div class="bon">
+          <p class="bon__kop">E-Products Europe</p>
+          <p class="bon__sub">${tt('bon.kop', taal)}</p>
+          <ul class="bon__regels">
+            ${regel(tt('bon.idee', taal), p(0))}
+            ${regel(tt('bon.startbeeld', taal), p(0))}
+            ${regel(tt('bon.modellen', taal), p(0))}
+            ${regel(tt('bon.film', taal), p(D.reel.eerste))}
+            ${regel(tt('bon.ronde', taal), p(0))}
+            ${regel(tt('bon.actie', taal), `−&nbsp;${p(D.reel.eerste - A.prijs)}`, 'bon__actie alleen-actie')}
+          </ul>
+          <p class="bon__totaal"><span>${tt('bon.totaal', taal)}</span><span class="alleen-actie">${p(A.prijs)}</span><span class="alleen-gewoon">${p(D.reel.eerste)}</span></p>
+          <p class="bon__voet">${tt('bon.voet', taal)}</p>
+        </div>`;
+    const rij = (kop, tekst, bedrag, bij = '') => `<div><dt>${kop}</dt><dd>${tekst}</dd><dd class="prijslijst__prijs">${bedrag}${bij ? ` <small>${bij}</small>` : ''}</dd></div>`;
+    const inhoud = `  <section class="prijskop">
+    <div>
+      <h1 class="kop-xl">${wissel(tt('pz.kop.actie', taal), tt('pz.kop', taal))}</h1>
+      <p class="lood">${wissel(tt('pz.lood.actie', taal), tt('pz.lood', taal))}</p>
+      <div class="knoppen">
+        ${pijlknop('#vraag', t('pz.knop', taal))}
+        <a class="knop knop--rand" href="${url(taal, 'reels')}#voorbeelden">${tt('reels.knop2', taal)}</a>
+      </div>
+    </div>
+    <div class="bonvlak">
+        ${h.ringen}
+        ${bon}
+    </div>
+  </section>
+
+  <section class="prijslijst">
+    <h2 class="kop-l">${tt('pz.rest.kop', taal)}</h2>
+    <dl>
+      ${[
+        rij(tt('pz.volgende', taal), tt('pz.volgende.tekst', taal), p(D.reel.prijs), tt('prijs.perreel', taal)),
+        rij(tt('pz.ronde', taal), tt('pz.ronde.tekst', taal), p(D.reel.rondeprijs), tt('pz.perronde', taal)),
+        rij(tt('dienst.week', taal), tt('pz.week.tekst', taal), `<small>${tt('prijs.vanaf', taal)}</small> ${p(D.week.weekprijs)}`, tt('prijs.permaand', taal)),
+        rij(tt('pz.stad', taal), tt('pz.stad.tekst', taal), `<small>${tt('prijs.vanaf', taal)}</small> ${p(D.wereld.stad_vanaf)}`, tt('prijs.permaand', taal)),
+        rij(tt('pz.maat', taal), tt('pz.maat.tekst', taal), `<span class="prijslijst__maat">${tt('prijs.maat', taal)}</span>`),
+      ].join('\n      ')}
+    </dl>
+    <p class="prijslijst__voet">${tt('pz.voet', taal)} <a href="${url(taal, 'voorwaarden')}">${tt('nav.voorwaarden', taal)}</a></p>
+  </section>
+
+${marktBlok(taal)}  <section class="faq">
+    <h2 class="kop-l">${tt('faq.kop', taal)}</h2>
+    <div>
+      ${[['pz.f1', ''], ['pz.f2', ''], ['pz.f3', ' alleen-actie'], ['faq.0', '']].map(([k, kl]) => `<details class="faq__vraag${kl}"><summary>${tt(`${k}.v`, taal)}</summary><p>${tt(`${k}.a`, taal)}</p></details>`).join('\n      ')}
+    </div>
+  </section>
+
+${vraagBlok(taal, { dienst: 'reel', titel: 'vraag.kop.reel', rechts: mailregel(taal) })}${script(taal, false)}`;
+    return pagina({
+      taal, paginaId: 'prijzen', titel: t('pz.titel', taal), meta: t('pz.meta', taal, VARS), inhoud, ogBeeld: '/reels/deelbeeld.jpg',
+      extraHoofd: ldBlok(dienstLd(taal, 'prijzen', t('dienst.reel', taal), t('pz.meta', taal, VARS), [[t('prijs.eerste', taal), D.reel.eerste], [t('dienst.reel', taal), D.reel.prijs]])),
+    });
+  }
+
+  // ── vergelijking met één andere maker, met naam ─────────────────────────
+  // Staat in src/vergelijk-wacht/ (niet in git) tot Peter ze online wil; lokaal te zien met EPEUROPE_MET_WACHT=1.
+  function vergelijkPagina(V) {
+    const taal = V.taal, pad = `/${taal}/${V.map}/${V.id}/`, vul2 = (x) => vast(esc(x.replace(/\{(\w+)\}/g, (_, k) => ({ ...VARS, ...actieVars(taal), naam: V.naam, datum: datum(V.nagekeken, taal) })[k] ?? `{${k}}`)));
+    const inhoud = `  <section class="tegenkop">
+    <h1 class="kop-xl">${vul2(V.kop)}</h1>
+    <p class="lood">${vul2(V.lood)}</p>
+  </section>
+  <section class="tegen">
+    <table>
+      <thead><tr><td></td><th scope="col">${vul2(V.wij)}</th><th scope="col">${esc(V.naam)}</th></tr></thead>
+      <tbody>
+        ${V.rijen.map((r) => `<tr><th scope="row">${vul2(r.wat)}</th><td data-wie="${vul2(V.wij)}">${r.wijActie ? wissel(vul2(r.wijActie), vul2(r.wij)) : vul2(r.wij)}</td><td data-wie="${esc(V.naam)}">${vul2(r.zij)}</td></tr>`).join('\n        ')}
+      </tbody>
+    </table>
+    <p class="tegen__bron">${vul2(V.bron)} <a href="${V.adres}" rel="noopener nofollow">${vul2(V.bronlink)}</a> ${vul2(V.band)} <a href="mailto:${MAIL}">${esc(MAIL)}</a></p>
+  </section>
+  <section class="kiezen">
+    ${V.kiezen.map((k) => `<div><h2 class="kop-m">${vul2(k.kop)}</h2><ul class="vinklijst">${k.punten.map((x) => `<li>${ICOON.vink('#2E6B3E')}<span>${vul2(x)}</span></li>`).join('')}</ul></div>`).join('\n    ')}
+  </section>
+
+${vraagBlok(taal, { dienst: 'reel', titel: 'vraag.kop.reel', rechts: mailregel(taal) })}${script(taal, false)}`;
+    return { pad, html: pagina({ taal, paginaId: 'prijzen', los: pad, titel: V.titel, meta: V.meta, inhoud, extraHoofd: V.wacht ? '  <meta name="robots" content="noindex">\n' : '' }) };
+  }
+  const vergelijkingen = () => (MET_WACHT && existsSync(join(WORTEL, 'src/vergelijk-wacht/vergelijk.json')) ? lees('src/vergelijk-wacht/vergelijk.json').paginas : []).map(vergelijkPagina);
 
   const ldBlok = (x) => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>\n`;
   const dienstLd = (taal, paginaId, naam, wat, bedragen) => ({
@@ -476,13 +603,13 @@ ${vraagBlok(taal, { dienst: 'wereld', titel: 'vraag.kop.wereld', vb: 'vraag.beri
 
   // ── voorwaarden en privacy ──────────────────────────────────────────────
   const vul = (s) => esc(s)
-    .replace(/\{(prijs|eerste|rondeprijs|weekprijs)\}/g, '§$1§')
+    .replace(/\{(prijs|eerste|rondeprijs|weekprijs|actie)\}/g, '§$1§')
     .replace(/\{(\w+)\}/g, (_, k) => (VARS[k] !== undefined ? String(VARS[k]) : `{${k}}`))
     .replace(/support@e-woodproducts\.com/g, `<a href="mailto:${MAIL}">${MAIL}</a>`);
 
   function tekstPagina(taal, paginaId, sleutel, bron) {
     const T = bron[taal];
-    const alinea = (a, tl) => (Array.isArray(a) ? `<ul>${a.map((x) => `<li>${vul(x)}</li>`).join('')}</ul>` : `<p>${vul(a)}</p>`).replace(/§(\w+)§/g, (_, k) => prijs(VARS[k], tl).replace(' ', '&nbsp;'));
+    const alinea = (a, tl) => (Array.isArray(a) ? `<ul>${a.map((x) => `<li>${vul(x)}</li>`).join('')}</ul>` : `<p>${vul(a)}</p>`).replace(/§(\w+)§/g, (_, k) => prijs(k === 'actie' ? A.prijs : VARS[k], tl).replace(' ', '&nbsp;'));
     const inhoud = `  <section class="paginakop">
     <div class="paginakop__tekst">
       <h1 class="kop-xl">${tt(`${sleutel}.kop`, taal)}</h1>
@@ -502,9 +629,9 @@ ${vraagBlok(taal, { dienst: 'wereld', titel: 'vraag.kop.wereld', vb: 'vraag.beri
   }
 
   return {
-    REELS, FILMDELEN, bronmap,
+    REELS, FILMDELEN, bronmap, vergelijkingen: vergelijkingen(),
     bouwers: {
-      start: startPagina, reels: reelsPagina, wereld: wereldPagina, contact: contactPagina,
+      start: startPagina, reels: reelsPagina, prijzen: prijzenPagina, wereld: wereldPagina, contact: contactPagina,
       voorwaarden: (taal) => tekstPagina(taal, 'voorwaarden', 'vw', VOORWAARDEN),
       privacy: (taal) => tekstPagina(taal, 'privacy', 'pv', PRIVACY),
     },

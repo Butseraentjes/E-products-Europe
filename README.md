@@ -12,7 +12,7 @@ staat in `PLAN-SERVICECENTER.md`.
 
 ## Waarvoor deze site dient
 
-1. **Diensten verkopen** — reels (vaste prijs), elke week een reel, 3D-werelden en websites,
+1. **Diensten verkopen** — reels (vaste prijs per film, geen abonnement; prijzen en tijdelijke actie in `data/diensten.json`), elke week een reel, 3D-werelden en websites,
    voor klanten in België, Nederland, Duitsland en Frankrijk. Op elke dienstenpagina staat
    hetzelfde korte formulier.
 2. **De zakelijke balie voor meubelen** — een offerteformulier dat op het land van de klant

@@ -22,10 +22,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.shopify.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/stijl.css?v=93fa9063">
+  <link rel="stylesheet" href="/stijl.css?v=d73adb07">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="msvalidate.01" content="72A0E590C5D434F652C1E4256F2B418C">
-  <script>document.documentElement.className += ' js';</script>
+  <script>document.documentElement.className += ' js' + (Date.now() < 1801436400000 ? ' actie' : '');</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"E-Products Europe","url":"https://www.e-productseurope.com/de/","email":"support@e-woodproducts.com","foundingDate":"2011","subOrganization":[{"@type":"Organization","name":"E-Products Europe BV","vatID":"BE 0500.621.156","address":{"@type":"PostalAddress","streetAddress":"Patijntjestraat 107","addressLocality":"9000 Gent","addressCountry":"BE"}},{"@type":"Organization","name":"E-Products Deutschland GmbH","vatID":"DE298706463","address":{"@type":"PostalAddress","streetAddress":"Hoffmannallee 41–51","addressLocality":"47533 Kleve","addressCountry":"DE"}},{"@type":"Organization","name":"E-Products France SARL","vatID":"FR 25 818931396","address":{"@type":"PostalAddress","streetAddress":"7 chemin des Filatiers","addressLocality":"62223 Sainte Catherine","addressCountry":"FR"}}]}</script>
 </head>
 <body>
@@ -37,6 +37,7 @@
       </a>
       <nav class="nav" aria-label="Hauptmenü">
         <a href="/de/reels/">Reels</a>
+        <a href="/de/preise/">Preise</a>
         <a href="/de/3d-welten/">3D-Welten</a>
         <a href="/de/shops/">Unsere Shops</a>
         <a href="/de/geschaeftskunden/">Holzmöbel</a>
@@ -49,6 +50,7 @@
           <summary aria-label="Menü"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F3F4F0" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg></summary>
           <nav class="gsmmenu__paneel" aria-label="Hauptmenü">
             <a href="/de/reels/">Reels</a>
+        <a href="/de/preise/">Preise</a>
         <a href="/de/3d-welten/">3D-Welten</a>
         <a href="/de/shops/">Unsere Shops</a>
         <a href="/de/geschaeftskunden/">Holzmöbel</a>
@@ -124,7 +126,7 @@
         <li class="keuze">
           <button type="button" class="keuze__knop" data-keuze="reel" aria-expanded="true" aria-controls="podium-reel">
             <span class="keuze__naam">Ein Reel</span>
-            <span class="keuze__prijs keuze__prijs--vast">175 €</span>
+            <span class="keuze__prijs keuze__prijs--vast"><span class="alleen-actie">87,50&nbsp;€</span><span class="alleen-gewoon">175&nbsp;€</span></span>
             <span class="keuze__kort keuze__kort--half">Film von 10 bis 20 Sekunden, fertig zum Posten</span>
             <span class="keuze__bij">danach 100 €</span>
           </button>
@@ -165,7 +167,8 @@
         <h2 class="kop-l">Zwanzig Sekunden, bei denen man hängen bleibt.</h2>
         <p class="lood">Diese Filme haben wir für unseren eigenen Shop gemacht. Mit unseren eigenen Gesichtern, unseren eigenen Produkten und manchmal einem Hummer. Tippen Sie auf einen Film, um ihn mit Ton zu sehen.</p>
       </div>
-      <p class="prijsgroot"><span class="prijsgroot__getal">175 €</span><span class="prijsgroot__bij">erstes Reel<br><strong>danach 100&nbsp;€</strong><br><small>zzgl. MwSt.</small></span></p>
+      <p class="prijsgroot alleen-actie"><span class="prijsgroot__getal"><span class="vh">87,50&nbsp;€</span><span aria-hidden="true">87<sup>50</sup>&nbsp;€</span></span><span class="prijsgroot__bij">Ihr erstes Reel<br><strong>bis einschließlich 31. Januar 2027</strong><br><small>ab 1. Februar 2027 175&nbsp;€, zzgl. MwSt.</small></span></p>
+      <p class="prijsgroot alleen-gewoon"><span class="prijsgroot__getal">175&nbsp;€</span><span class="prijsgroot__bij">erstes Reel<br><strong>danach 100&nbsp;€</strong><br><small>zzgl. MwSt.</small></span></p>
     </div>
     <ul class="filmrij" id="filmrij" tabindex="0" aria-label="Reels">
         <li class="filmkaart">
@@ -407,7 +410,7 @@
         <h2>Dienste</h2>
         <ul>
           <li><a href="/de/reels/">Reels</a></li>
-          <li><a href="/de/reels/#aanbod">Jede Woche ein Reel</a></li>
+          <li><a href="/de/preise/">Preise</a></li>
           <li><a href="/de/3d-welten/">3D-Welten</a></li>
           <li><a href="/de/geschaeftskunden/">Holzmöbel</a></li>
         </ul>

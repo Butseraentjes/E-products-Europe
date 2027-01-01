@@ -64,6 +64,7 @@ const stempel = (pad) => createHash('sha1').update(readFileSync(join(WORTEL, pad
 const PAGINAS = [
   { id: 'start', pad: { nl: '', fr: '', de: '', en: '' } },
   { id: 'reels', pad: { nl: 'reels', fr: 'reels', de: 'reels', en: 'reels' } },
+  { id: 'prijzen', pad: { nl: 'prijzen', fr: 'tarifs', de: 'preise', en: 'prices' } },
   { id: 'wereld', pad: { nl: '3d-werelden', fr: 'mondes-3d', de: '3d-welten', en: '3d-worlds' } },
   { id: 'winkels', pad: { nl: 'winkels', fr: 'boutiques', de: 'shops', en: 'shops' } },
   { id: 'zakelijk', pad: { nl: 'zakelijk', fr: 'professionnels', de: 'geschaeftskunden', en: 'business' } },
@@ -116,12 +117,22 @@ function taalTekst(w, taal) {
 
 // ── de pagina-omhulling ─────────────────────────────────────────────────────
 
-function pagina({ taal, paginaId, titel, meta, inhoud, extraHoofd = '', ogBeeld = '' }) {
-  const hreflang = TALEN.map(
-    (l) => `  <link rel="alternate" hreflang="${l}" href="${SITE}${url(l, paginaId)}">`
-  ).join('\n');
+// De actie stopt vanzelf: de dag na `tot`, om middernacht in België, valt de klasse 'actie' weg.
+const ACTIE = lees('data/diensten.json').actie;
+const ACTIE_EINDE = (() => {
+  const d = new Date(`${ACTIE.tot}T12:00:00Z`);
+  const uur = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', hour: '2-digit', hour12: false }).format(d)) - 12;
+  return Date.parse(`${ACTIE.tot}T00:00:00Z`) + (24 - uur) * 3600e3;
+})();
 
-  const menu = ['reels', 'wereld', 'winkels', 'zakelijk', 'groep'];
+function pagina({ taal, paginaId, titel, meta, inhoud, extraHoofd = '', ogBeeld = '', los = '' }) {
+  // `los`: een pagina in één taal met een eigen adres (vergelijking); de talen wijzen dan naar paginaId.
+  const eigen = los || url(taal, paginaId);
+  const hreflang = los ? '' : [...TALEN.map(
+    (l) => `  <link rel="alternate" hreflang="${l}" href="${SITE}${url(l, paginaId)}">`
+  ), `  <link rel="alternate" hreflang="x-default" href="${SITE}${url('en', paginaId)}">`].join('\n');
+
+  const menu = ['reels', 'prijzen', 'wereld', 'winkels', 'zakelijk', 'groep'];
   const navLinks = menu
     .map((p) => `<a href="${url(taal, p)}"${p === paginaId ? ' aria-current="page"' : ''}>${esc(t(`nav.${p}`, taal))}</a>`)
     .join('\n        ');
@@ -146,13 +157,12 @@ function pagina({ taal, paginaId, titel, meta, inhoud, extraHoofd = '', ogBeeld 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(titel)}</title>
   <meta name="description" content="${esc(meta)}">
-  <link rel="canonical" href="${SITE}${url(taal, paginaId)}">
+  <link rel="canonical" href="${SITE}${eigen}">
 ${hreflang}
-  <link rel="alternate" hreflang="x-default" href="${SITE}${url('en', paginaId)}">
   <meta property="og:title" content="${esc(titel)}">
   <meta property="og:description" content="${esc(meta)}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${SITE}${url(taal, paginaId)}">
+  <meta property="og:url" content="${SITE}${eigen}">
   <meta property="og:image" content="${ogBeeld ? SITE + ogBeeld : beeld('hero', 1200)}">
   <meta property="og:locale" content="${taal}">
   <meta name="theme-color" content="#F3F4F0">
@@ -163,7 +173,7 @@ ${hreflang}
   <link rel="stylesheet" href="/stijl.css?v=${stempel('src/stijl.css')}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="msvalidate.01" content="72A0E590C5D434F652C1E4256F2B418C">
-  <script>document.documentElement.className += ' js';</script>
+  <script>document.documentElement.className += ' js' + (Date.now() < ${ACTIE_EINDE} ? ' actie' : '');</script>
 ${extraHoofd}</head>
 <body>
   <header class="kop">
@@ -202,7 +212,7 @@ ${inhoud}
         <h2>${esc(t('voet.diensten', taal))}</h2>
         <ul>
           <li><a href="${url(taal, 'reels')}">${esc(t('nav.reels', taal))}</a></li>
-          <li><a href="${url(taal, 'reels')}#aanbod">${esc(t('dienst.week', taal))}</a></li>
+          <li><a href="${url(taal, 'prijzen')}">${esc(t('nav.prijzen', taal))}</a></li>
           <li><a href="${url(taal, 'wereld')}">${esc(t('nav.wereld', taal))}</a></li>
           <li><a href="${url(taal, 'zakelijk')}">${esc(t('nav.zakelijk', taal))}</a></li>
         </ul>
@@ -1102,6 +1112,8 @@ for (const taal of TALEN) {
     aantal++;
   }
 }
+
+for (const v of diensten.vergelijkingen) { schrijf(join(v.pad.slice(1), 'index.html'), v.html); aantal++; }
 
 schrijf('index.html', taalkiezer());
 cpSync(join(WORTEL, 'src/stijl.css'), join(UIT, 'stijl.css'));

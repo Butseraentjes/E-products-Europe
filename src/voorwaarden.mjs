@@ -22,6 +22,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Prijs en bestellen', tekst: [
         'Uw eerste reel kost {eerste}. Uw modellen zijn daarin inbegrepen. Elke volgende reel kost {prijs}, met de modellen die we al hebben. Hebt u nieuwe modellen nodig, dan krijgt u daarvoor vooraf een prijs.',
+        'Actie: vraagt u uw eerste reel aan tot en met 31 januari 2027, dan kost die {actie} in plaats van {eerste}. Dat geldt één keer per bedrijf.',
         'Elke week een reel kost vanaf {weekprijs} per maand: {weekreels} reels per maand, posten inbegrepen, voor minstens {weekmaanden} maanden. Hiervoor, en voor 3D-werelden en websites, krijgt u vooraf een voorstel met een vaste prijs. Een voorstel blijft 30 dagen geldig. Alle prijzen zijn zonder btw.',
         'We beginnen pas nadat u schriftelijk akkoord gaat. Een mail volstaat. Een datum voor de levering spreken we per opdracht af.',
       ] },
@@ -90,6 +91,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Prix et commande', tekst: [
         'Votre premier reel coûte {eerste}. Vos modèles sont inclus dans ce prix. Chaque reel suivant coûte {prijs}, avec les modèles déjà créés. S’il vous faut de nouveaux modèles, vous en recevez le prix à l’avance.',
+        'Offre : si vous demandez votre premier reel jusqu’au 31 janvier 2027 inclus, il coûte {actie} au lieu de {eerste}. Une fois par entreprise.',
         'Un reel chaque semaine coûte à partir de {weekprijs} par mois : {weekreels} reels par mois, publication incluse, pour {weekmaanden} mois minimum. Pour cette formule, ainsi que pour les mondes 3D et les sites web, vous recevez à l’avance une proposition à prix fixe. Une proposition reste valable 30 jours. Tous les prix s’entendent hors TVA.',
         'Nous ne commençons qu’après votre accord écrit. Un e-mail suffit. La date de livraison est convenue pour chaque commande.',
       ] },
@@ -158,6 +160,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Preis und Bestellung', tekst: [
         'Ihr erstes Reel kostet {eerste}. Ihre Modelle sind darin enthalten. Jedes weitere Reel kostet {prijs}, mit den vorhandenen Modellen. Brauchen Sie neue Modelle, erhalten Sie dafür vorab einen Preis.',
+        'Aktion: Fragen Sie Ihr erstes Reel bis einschließlich 31. Januar 2027 an, kostet es {actie} statt {eerste}. Das gilt einmal pro Firma.',
         'Jede Woche ein Reel kostet ab {weekprijs} pro Monat: {weekreels} Reels pro Monat, Posten inklusive, für mindestens {weekmaanden} Monate. Dafür sowie für 3D-Welten und Websites erhalten Sie vorab ein Angebot mit festem Preis. Ein Angebot gilt 30 Tage. Alle Preise verstehen sich ohne MwSt.',
         'Wir beginnen erst nach Ihrer schriftlichen Zustimmung. Eine E-Mail genügt. Den Liefertermin vereinbaren wir je Auftrag.',
       ] },
@@ -226,6 +229,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Price and ordering', tekst: [
         'Your first reel costs {eerste}. Your models are included in that price. Every next reel costs {prijs}, using the models we already have. If you need new models, you get the price for those up front.',
+        'Offer: if you ask for your first reel up to and including 31 January 2027, it costs {actie} instead of {eerste}. This applies once per company.',
         'A reel every week costs from {weekprijs} per month: {weekreels} reels a month, posting included, for at least {weekmaanden} months. For this, and for 3D worlds and websites, you receive a proposal with a fixed price up front. A proposal is valid for 30 days. All prices exclude VAT.',
         'We only start once you have agreed in writing. An email is enough. We agree a delivery date for each order.',
       ] },

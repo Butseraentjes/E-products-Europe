@@ -19,6 +19,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/en/prices/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/prijzen/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/prices/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/en/3d-worlds/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/3d-worlds/"/>
@@ -107,6 +116,15 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/reels/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/reels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/nl/prijzen/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/prijzen/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/prices/"/>
   </url>
   <url>
     <loc>https://www.e-productseurope.com/nl/3d-werelden/</loc>
@@ -199,6 +217,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/fr/tarifs/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/prijzen/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/prices/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/fr/mondes-3d/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/3d-worlds/"/>
@@ -287,6 +314,15 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/reels/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/reels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/de/preise/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/prijzen/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/prices/"/>
   </url>
   <url>
     <loc>https://www.e-productseurope.com/de/3d-welten/</loc>

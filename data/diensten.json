@@ -15,6 +15,11 @@
     "dagen": 7,
     "_afspraken": "modellen, rondes en dagen: voorstel van 1 jan 2027, zie PLAN-SERVICECENTER.md punt 6"
   },
+  "actie": {
+    "prijs": 87.5,
+    "tot": "2027-01-31",
+    "_actie": "Peter, 1 jan 2027: in januari 2027 de eerste reel aan halve prijs. De dag na 'tot' toont de site vanzelf weer de gewone prijs (middernacht, Belgische tijd). De korting is echt: daarna geldt reel.eerste. Niet verlengen zonder na te denken, anders is het geen actie meer."
+  },
   "week": {
     "weekprijs": 595,
     "weekreels": 4,

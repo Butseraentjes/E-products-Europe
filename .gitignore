@@ -9,3 +9,5 @@ logs/
 
 # Films die nog op toestemming wachten: nooit mee in git (de repo is openbaar).
 src/reels-wacht/
+# Idem voor vergelijkingen met een concurrent: pas in git als Peter ze online wil.
+src/vergelijk-wacht/

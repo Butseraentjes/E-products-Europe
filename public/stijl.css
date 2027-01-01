@@ -618,14 +618,81 @@ video[data-loop].speelt { opacity: 1; }
 .dienstkop .prijsgroot { margin-top: 30px; }
 .dienstkop .prijsgroot__getal { background: linear-gradient(transparent 62%, var(--amber) 62%, var(--amber) 92%, transparent 92%); padding: 0 8px; margin-left: -8px; }
 .aanbod { background: var(--mist); padding: 96px max(24px, calc((100vw - 1320px) / 2 + 24px)) 96px; }
-.aanbod .kop-l { margin-top: 0; }
-.aanbod__raster { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.aanbod .kop-l { margin-top: 0; text-wrap: balance; }
 .aanbodkaart { background: var(--wit); border-radius: 32px; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .aanbodkaart .prijsgroot { min-height: clamp(64px, 7.4vw, 104px); }
 .aanbodkaart .vinklijst { margin: 0 0 14px; }
 .aanbodkaart .knop { margin-top: auto; }
-.aanbodkaart--bos { background: var(--bos); color: #DCE8DF; }
-.aanbodkaart--bos h3, .aanbodkaart--bos .prijsgroot { color: var(--papier); }
+.markt { max-width: 1320px; margin: 0 auto; padding: 104px 24px 0; }
+.markt .kop-l { margin-top: 0; }
+.markt .lood { max-width: 62ch; }
+.markt__beeld { margin: 40px 0 0; }
+.markt__sleutel { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; font-weight: 600; }
+.markt__sleutel span { display: inline-flex; align-items: center; gap: 9px; }
+.markt__sleutel span::before { content: ''; width: 14px; height: 14px; border-radius: 4px; background: #93AA9B; }
+.markt__sleutel .markt__wij::before { background: var(--amber); }
+.markt__balken { list-style: none; margin: 0; padding: 30px 0 0; height: 340px; display: flex; align-items: flex-end; gap: clamp(3px, .9vw, 12px); border-bottom: 1px solid var(--inkt); }
+.markt__balk { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.markt__balk::after { content: ''; height: var(--h); border-radius: 4px 4px 0 0; background: #93AA9B; }
+.markt__balk--wij::after { background: var(--amber); }
+.markt__bedrag { position: absolute; left: 50%; bottom: calc(var(--h) + 7px); transform: translateX(-50%); white-space: nowrap; font-size: 15px; font-weight: 600; line-height: 1.25; text-align: center; opacity: 0; transition: opacity .15s; background: var(--papier); padding: 0 3px; pointer-events: none; }
+.markt__bedrag small { display: block; font-size: 14px; font-weight: 400; color: var(--zacht); }
+.markt__balk--wij .markt__bedrag, .markt__balk--midden .markt__bedrag, .markt__balk--top .markt__bedrag { opacity: 1; }
+.markt__balk--wij .markt__bedrag { font-weight: 800; }
+.markt__balk:hover { z-index: 2; }
+.markt__balk:hover .markt__bedrag { opacity: 1; }
+.markt__beeld figcaption { margin-top: 16px; max-width: 78ch; font-size: 15px; line-height: 1.5; color: var(--zacht); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.actie) .alleen-actie, html.actie .alleen-gewoon { display: none !important; }
+.prijsgroot.alleen-actie { flex-wrap: wrap; gap: 10px 16px; }
+.prijsgroot.alleen-actie .prijsgroot__bij { flex: 1 1 210px; }
+.prijsgroot.alleen-actie .prijsgroot__bij strong { white-space: normal; }
+.filmband__kop .prijsgroot.alleen-actie { max-width: 560px; }
+.prijsgroot__getal sup { font-size: .42em; letter-spacing: -.02em; vertical-align: baseline; position: relative; top: -.95em; margin-left: .12em; }
+.aanbodkaart--een { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
+.aanbodkaart--een > div { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.aanbodkaart--een .vinklijst { margin: 0; }
+.weekstrook { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 0 clamp(0px, 3vw, 44px); }
+.weekstrook p { margin: 0; }
+.aanbod__meer { margin: 28px 0 0; padding: 0 clamp(0px, 3vw, 44px); font-weight: 600; }
+.prijskop { max-width: 1320px; margin: 0 auto; padding: 56px 24px 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
+.prijskop .kop-xl { margin: 0; }
+.bonvlak { position: relative; overflow: hidden; background: var(--bos); border-radius: 40px; padding: clamp(36px, 5vw, 72px) 20px; display: grid; place-items: center; }
+.bon { position: relative; width: min(100%, 420px); background: var(--wit); color: var(--inkt); padding: 40px clamp(20px, 2.6vw, 34px) 44px; font-family: var(--mono); font-size: 16px; line-height: 1.5; transform: rotate(-1.6deg); --tand: 7px; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(2 * var(--tand)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--tand)) 51% repeat-x; }
+.bon p { margin: 0; }
+.bon__kop { font-weight: 600; text-align: center; }
+.bon__sub { text-align: center; color: var(--zacht); padding-bottom: 18px; border-bottom: 2px dashed var(--lijn2); }
+.bon__regels { list-style: none; margin: 0; padding: 16px 0; }
+.bon__regels li, .bon__totaal { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+.bon__regels li { padding: 3px 0; }
+.bon__regels li > :last-child, .bon__totaal > :not(:first-child) { white-space: nowrap; }
+.bon .bon__actie { background: var(--amber); font-weight: 600; margin: 8px -10px 0; padding: 7px 10px; border-radius: 6px; }
+.bon .bon__totaal { border-top: 2px dashed var(--lijn2); padding-top: 16px; font-weight: 600; font-size: 20px; }
+.bon__totaal > :not(:first-child) { font-family: var(--sans); font-stretch: 118%; font-weight: 820; font-size: clamp(38px, 3.6vw, 50px); line-height: 1; letter-spacing: -.045em; }
+.bon .bon__voet { margin-top: 16px; font-size: 14px; color: var(--zacht); }
+.prijslijst { max-width: 1320px; margin: 0 auto; padding: 104px 24px 0; }
+.prijslijst .kop-l { margin-top: 0; }
+.prijslijst dl { margin: 40px 0 0; }
+.prijslijst dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 290px; gap: 6px 40px; align-items: center; padding: 22px 0; border-top: 1px solid var(--lijn2); }
+.prijslijst dt { font-size: 21px; font-weight: 700; line-height: 1.25; }
+.prijslijst dd { margin: 0; color: var(--tekst2); }
+.prijslijst .prijslijst__prijs { text-align: right; color: var(--inkt); font-stretch: 118%; font-weight: 800; font-size: clamp(30px, 2.9vw, 40px); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
+.prijslijst__prijs small { font-stretch: 100%; font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--tekst2); }
+.prijslijst__maat { font-size: 24px; letter-spacing: -.02em; }
+.prijslijst__voet { border-top: 1px solid var(--lijn2); padding-top: 20px; }
+.tegenkop { max-width: 1320px; margin: 0 auto; padding: 56px 24px 0; }
+.tegenkop .kop-xl { margin: 0; max-width: 16ch; text-wrap: balance; }
+.tegen { max-width: 1320px; margin: 0 auto; padding: 48px 24px 0; }
+.tegen table { width: 100%; border-collapse: collapse; }
+.tegen th, .tegen td { text-align: left; vertical-align: top; padding: 18px 24px; border-top: 1px solid var(--lijn2); }
+.tegen thead th, .tegen thead td { border: 0; font-stretch: 118%; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.tegen tbody th { width: 24%; padding-left: 0; font-weight: 700; }
+.tegen tr > :nth-child(2) { width: 38%; background: var(--wit); }
+.tegen thead tr > :nth-child(2) { border-radius: 24px 24px 0 0; box-shadow: inset 0 6px 0 var(--amber); padding-top: 24px; }
+.tegen tbody tr:last-child > :nth-child(2) { border-radius: 0 0 24px 24px; }
+.tegen__bron { max-width: 80ch; margin-top: 24px; font-size: 15px; color: var(--zacht); }
+.kiezen { max-width: 1320px; margin: 0 auto; padding: 88px 24px 104px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 96px); }
+.kiezen h2 { margin: 0 0 20px; }
 .bijsturen { max-width: 1320px; margin: 0 auto; padding: 104px 24px 0; }
 .bijsturen .kop-l, .faq .kop-l { margin-top: 0; }
 .bijsturen__lijst { margin: 40px 0 0; }
@@ -744,18 +811,20 @@ video[data-loop].speelt { opacity: 1; }
 }
 
 /* ── servicecenter op kleinere schermen ──────────────────────────────────── */
+@media (max-width: 1360px) {
+  .kop__in .merk__sub { display: none; }
+}
 @media (max-width: 1280px) {
+  .kop__lang { display: none; }
+  .kop__kort { display: inline; }
   .kop__in { gap: 12px 18px; }
   .nav { gap: 4px 15px; }
   .nav a { font-size: 14.5px; }
 }
-@media (max-width: 1240px) {
-  .kop__in .merk__sub { display: none; }
-}
 @media (max-width: 960px) {
   .balie { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "kop" "podium" "keuze"; gap: 28px; padding-top: 32px; padding-bottom: 64px; }
   .podium__vlak { height: 600px; }
-  .dienstkop, .werk, .wereldband, .wereldkop__tekst, .wereldkeuze, .zelf__in, .aanbod__raster, .faq, .vraagband__in, .leestekst { grid-template-columns: minmax(0, 1fr); }
+  .dienstkop, .prijskop, .aanbodkaart--een, .kiezen, .werk, .wereldband, .wereldkop__tekst, .wereldkeuze, .zelf__in, .faq, .vraagband__in, .leestekst { grid-template-columns: minmax(0, 1fr); }
   .wereldband__film { min-height: 0; aspect-ratio: 16 / 10; }
   .wereldband__tekst { padding: 48px 24px 64px; }
   .filmband .filmraster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 14px; }
@@ -766,7 +835,7 @@ video[data-loop].speelt { opacity: 1; }
   .landregels > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .landregel--alle { grid-column: 1 / -1; flex-direction: row; align-items: center; }
   .leestekst nav { position: static; }
-  .werk, .zelf, .bijsturen, .faq { padding-top: 80px; }
+  .werk, .zelf, .markt, .prijslijst, .bijsturen, .faq { padding-top: 80px; }
   .werk__beeld { max-width: 560px; }
 }
 @media (max-width: 520px) {
@@ -778,7 +847,29 @@ video[data-loop].speelt { opacity: 1; }
   .kop__in .merk__naam { font-size: 15px; line-height: 1.1; max-width: 104px; }
 }
 @media (max-width: 640px) {
-  .balie, .dienstkop, .werk, .zelf, .bijsturen, .faq, .vraagband__in, .leestekst, .wereldkop__tekst, .wereldgalerij { padding-left: 16px; padding-right: 16px; }
+  .balie, .dienstkop, .werk, .zelf, .markt, .prijskop, .prijslijst, .tegenkop, .tegen, .kiezen, .bijsturen, .faq, .vraagband__in, .leestekst, .wereldkop__tekst, .wereldgalerij { padding-left: 16px; padding-right: 16px; }
+  .prijskop { padding-top: 32px; gap: 32px; }
+  .tegenkop .kop-xl { font-size: clamp(28px, 9.2vw, 40px); }
+  .bonvlak { border-radius: 28px; padding: 32px 14px; }
+  .bon { font-size: 15px; padding: 34px 18px 38px; }
+  .weekstrook { flex-direction: column; align-items: stretch; }
+  .weekstrook .knop { width: 100%; }
+  .prijslijst dl > div { grid-template-columns: minmax(0, 1fr); }
+  .prijslijst .prijslijst__prijs { text-align: left; }
+  .tegen table, .tegen tbody, .tegen tr, .tegen tbody th, .tegen tbody td { display: block; width: auto !important; }
+  .tegen thead { display: none; }
+  .tegen tbody tr { padding: 18px 0; border-top: 1px solid var(--lijn2); }
+  .tegen tbody th, .tegen tbody td { border: 0; padding: 0; }
+  .tegen tbody th { font-size: 19px; margin-bottom: 8px; }
+  .tegen tbody td { margin-top: 6px; padding: 10px 14px; border-radius: 12px !important; }
+  .tegen tbody td::before { content: attr(data-wie); display: block; font-size: 14px; font-weight: 700; color: var(--zacht); }
+  .kiezen { padding-top: 64px; padding-bottom: 72px; }
+  .markt__balken { height: 240px; }
+  .markt__bedrag { font-size: 13px; padding: 0; }
+  .markt__bedrag small { font-size: 13px; }
+  .markt__balk--top .markt__bedrag, .markt__balk--midden .markt__bedrag { left: auto; right: 0; transform: none; text-align: right; }
+  .markt__balk--eerst .markt__bedrag { left: auto; right: -2px; transform: none; }
+  .markt__balk--dan .markt__bedrag { left: -2px; transform: none; }
   .filmband__kop, .filmband__voet, .filmband .filmraster, .filmband__klant, .aanbod { padding-left: 16px; padding-right: 16px; }
   .filmband { padding: 64px 0 60px; }
   .balie h1 { font-size: clamp(40px, 12.4vw, 56px); }
@@ -822,6 +913,11 @@ video[data-loop].speelt { opacity: 1; }
   .prijsgroot__getal--woord { font-size: 34px; }
   .aanbodkaart .prijsgroot { min-height: 0; flex-wrap: wrap; gap: 6px 12px; }
   .aanbodkaart .prijsgroot__getal { font-size: 54px; }
+}
+@media (max-width: 340px) {
+  .kop__in { padding: 10px 12px; gap: 6px; }
+  .kop__in .kop__cta { padding-left: 14px; padding-right: 14px; }
+  .keuze__prijs { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
