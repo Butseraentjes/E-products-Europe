@@ -302,7 +302,7 @@ ${vraagBlok(taal, { rechts: mailregel(taal) })}${script(taal, true)}`;
 
   // ── reels ───────────────────────────────────────────────────────────────
   const lijst = (sleutels, taal, kleur) => sleutels.map((k) => `<li>${ICOON.vink(kleur)}<span>${tt(k, taal)}</span></li>`).join('\n            ');
-  const faq = (taal) => [0, 1, 2, 3, 4, 5].map((n) => `<details class="faq__vraag"><summary>${tt(`faq.${n}.v`, taal)}</summary><p>${tt(`faq.${n}.a`, taal)}</p></details>`).join('\n      ');
+  const faq = (taal) => [6, 1, 2, 3, 4, 5, 0].map((n) => `<details class="faq__vraag"><summary>${tt(`faq.${n}.v`, taal)}</summary><p>${tt(`faq.${n}.a`, taal)}</p></details>`).join('\n      ');
 
   function reelsPagina(taal) {
     const inhoud = `  <section class="dienstkop">

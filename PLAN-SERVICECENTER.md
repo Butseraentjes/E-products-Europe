@@ -74,3 +74,8 @@ facturen, rechten en afspraken. De meubeloffertes blijven per land bij de juiste
 8. Geen belofte over aantal kijkers of verkopen.
 
 *De punten die Peter nog moet beslissen staan niet hier (deze map is openbaar), maar in het gesprek van 1 januari 2027.*
+
+## Gekozen door Peter, 1 jan 2027
+
+- **Reels altijd zonder voice-over** (werkt niet goed, zeker niet in NL en BE): beeld, muziek, geluid en waar nodig korte tekst.
+- **Eerst klanten binnenhalen, instap zo laag mogelijk:** losse reel voorop, maandpakket is een kleine extra; in januari 2027 de eerste reel aan halve prijs (`actie` in `data/diensten.json`).

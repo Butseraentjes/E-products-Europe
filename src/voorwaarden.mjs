@@ -27,7 +27,7 @@ export const VOORWAARDEN = {
         'We beginnen pas nadat u schriftelijk akkoord gaat. Een mail volstaat. Een datum voor de levering spreken we per opdracht af.',
       ] },
       { kop: 'Wat u krijgt bij een reel', tekst: [
-        ['Eén film van {van} tot {tot} seconden, met geluid.', 'Staand beeld (9:16) van {breed} × {hoog} pixels, als mp4-bestand (H.264).', 'Bij uw eerste reel: tot {modellen} modellen van uw producten of mensen. We hergebruiken ze in uw volgende films.', 'Tekst in beeld in één taal.'],
+        ['Eén film van {van} tot {tot} seconden, met muziek en geluid, zonder voice-over.', 'Staand beeld (9:16) van {breed} × {hoog} pixels, als mp4-bestand (H.264).', 'Bij uw eerste reel: tot {modellen} modellen van uw producten of mensen. We hergebruiken ze in uw volgende films.', 'Tekst in beeld in één taal.'],
         'Een groter formaat (1080 × 1920), liggend beeld, een langere film of een extra taal kan ook. U krijgt daarvoor vooraf een prijs.',
         'U ontvangt het bestand per mail of via een downloadlink. Bewaar zelf een kopie.',
       ] },
@@ -96,7 +96,7 @@ export const VOORWAARDEN = {
         'Nous ne commençons qu’après votre accord écrit. Un e-mail suffit. La date de livraison est convenue pour chaque commande.',
       ] },
       { kop: 'Ce que vous recevez pour un reel', tekst: [
-        ['Un film de {van} à {tot} secondes, avec son.', 'Format vertical (9:16) de {breed} × {hoog} pixels, en fichier mp4 (H.264).', 'Avec votre premier reel : jusqu’à {modellen} modèles de vos produits ou personnes. Nous les réutilisons dans vos films suivants.', 'Le texte à l’image dans une seule langue.'],
+        ['Un film de {van} à {tot} secondes, avec musique et sons, sans voix off.', 'Format vertical (9:16) de {breed} × {hoog} pixels, en fichier mp4 (H.264).', 'Avec votre premier reel : jusqu’à {modellen} modèles de vos produits ou personnes. Nous les réutilisons dans vos films suivants.', 'Le texte à l’image dans une seule langue.'],
         'Un plus grand format (1080 × 1920), un format horizontal, un film plus long ou une langue supplémentaire sont possibles. Vous en recevez le prix à l’avance.',
         'Vous recevez le fichier par e-mail ou via un lien de téléchargement. Conservez vous-même une copie.',
       ] },
@@ -165,7 +165,7 @@ export const VOORWAARDEN = {
         'Wir beginnen erst nach Ihrer schriftlichen Zustimmung. Eine E-Mail genügt. Den Liefertermin vereinbaren wir je Auftrag.',
       ] },
       { kop: 'Was Sie bei einem Reel bekommen', tekst: [
-        ['Einen Film von {van} bis {tot} Sekunden, mit Ton.', 'Hochformat (9:16) mit {breed} × {hoog} Pixeln, als mp4-Datei (H.264).', 'Beim ersten Reel: bis zu {modellen} Modelle Ihrer Produkte oder Personen. Wir verwenden sie in Ihren nächsten Filmen wieder.', 'Text im Bild in einer Sprache.'],
+        ['Einen Film von {van} bis {tot} Sekunden, mit Musik und Ton, ohne Voice-over.', 'Hochformat (9:16) mit {breed} × {hoog} Pixeln, als mp4-Datei (H.264).', 'Beim ersten Reel: bis zu {modellen} Modelle Ihrer Produkte oder Personen. Wir verwenden sie in Ihren nächsten Filmen wieder.', 'Text im Bild in einer Sprache.'],
         'Ein größeres Format (1080 × 1920), Querformat, ein längerer Film oder eine weitere Sprache sind ebenfalls möglich. Den Preis dafür erhalten Sie vorab.',
         'Sie bekommen die Datei per E-Mail oder über einen Download-Link. Bewahren Sie selbst eine Kopie auf.',
       ] },
@@ -234,7 +234,7 @@ export const VOORWAARDEN = {
         'We only start once you have agreed in writing. An email is enough. We agree a delivery date for each order.',
       ] },
       { kop: 'What you get with a reel', tekst: [
-        ['One film of {van} to {tot} seconds, with sound.', 'Upright (9:16), {breed} × {hoog} pixels, as an mp4 file (H.264).', 'With your first reel: up to {modellen} models of your products or people. We reuse them in your next films.', 'On-screen text in one language.'],
+        ['One film of {van} to {tot} seconds, with music and sound, no voice-over.', 'Upright (9:16), {breed} × {hoog} pixels, as an mp4 file (H.264).', 'With your first reel: up to {modellen} models of your products or people. We reuse them in your next films.', 'On-screen text in one language.'],
         'A larger format (1080 × 1920), landscape, a longer film or an extra language is possible too. You will get the price up front.',
         'You receive the file by email or through a download link. Please keep a copy yourself.',
       ] },
