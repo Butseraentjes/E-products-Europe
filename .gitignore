@@ -6,3 +6,6 @@ tools/
 # dus de gebouwde site gaat mee in git (zoals bij maery).
 tmp/
 logs/
+
+# Films die nog op toestemming wachten: nooit mee in git (de repo is openbaar).
+src/reels-wacht/

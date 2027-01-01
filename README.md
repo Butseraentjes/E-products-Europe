@@ -6,20 +6,23 @@ dochters eronder: **E-Products Deutschland GmbH** en **E-Products France SARL**.
 Het plan staat in `SEO-WOOD/PLAN-EPRODUCTSEUROPE.md`. Wat Peter nog moet bevestigen,
 staat in `TE-BEVESTIGEN.md`.
 
-**Live sinds 1 oktober 2026.** Het ontwerp staat in `ONTWERPPLAN.md`.
+**Live sinds 1 oktober 2026.** Het ontwerp staat in `ONTWERPPLAN.md`. In januari 2027 werd de
+site een **servicecenter** (reels, wekelijks posten, 3D-werelden, websites): het plan daarvoor
+staat in `PLAN-SERVICECENTER.md`.
 
 ## Waarvoor deze site dient
 
-1. **Het gezicht van de groep** — wie we zijn, de drie vennootschappen, hun echte gegevens.
-2. **De zakelijke balie** — één aanvraagformulier dat op het land van de klant naar de
-   juiste vennootschap routeert. Dit is de enige laag met directe omzet: de Duitse en
-   Franse winkels hebben vandaag geen offerte, geen bestelbon en geen btw-veld.
-3. **De winkelkiezer** — welke winkel hoort bij welk land.
-4. **De documentenkast** — maten, gewichten en houtsoort voor een bestek of een
-   interne goedkeuring, uit de productkern.
+1. **Diensten verkopen** — reels (vaste prijs), elke week een reel, 3D-werelden en websites,
+   voor klanten in België, Nederland, Duitsland en Frankrijk. Op elke dienstenpagina staat
+   hetzelfde korte formulier.
+2. **De zakelijke balie voor meubelen** — een offerteformulier dat op het land van de klant
+   naar de juiste vennootschap routeert.
+3. **De winkelkiezer** — welke eigen winkel hoort bij welk land. De winkels zijn meteen het
+   bewijs dat we zelf doen wat we verkopen.
+4. **Het gezicht van de groep** en **de documentenkast** (maten, gewichten, houtsoort).
 
-Wat er bewust **niet** op staat: prijzen, productpagina's, een wederverkopersprogramma
-en verkoop-zoekwoorden. Die horen in de webwinkels.
+Wat er bewust **niet** op staat: prijzen van meubelen, productpagina's en
+verkoop-zoekwoorden voor meubelen. Die horen in de webwinkels.
 
 ## Bouwen
 
@@ -29,15 +32,28 @@ node scripts/bouw.mjs          # data + teksten → public/
 node scripts/vervangers.mjs    # de pagina's die de twee oude folders vervangen
 ```
 
-`public/` is het resultaat: 16 pagina's (4 talen × 4 pagina's), een taalkiezer,
-`robots.txt` en `sitemap.xml`. Alles statisch, geen bouwstap nodig bij het uitrollen.
+`public/` is het resultaat: 40 pagina's (4 talen × 10 pagina's), een taalkiezer,
+`robots.txt` en `sitemap.xml`. Alles statisch. `public/` staat **in git**: elke push naar
+`main` zet de site live (Render), dus bouw altijd vóór u commit.
 
-Lokaal bekijken:
+Lokaal bekijken, mét werkende formulieren (er komt geen ticket van):
 
 ```bash
-cd public && python3 -m http.server 8799
-node tools/foto.mjs http://localhost:8799/nl/ /tmp/x.jpg --breed 390   # meldt overloop + JS-fouten
+node scripts/voorbeeld.mjs     # http://localhost:8788/nl/
 ```
+
+## Diensten aanpassen
+
+| wat | waar |
+|---|---|
+| prijs van een reel, pixels, aantal rondes, prijs van de 3D-stad | `data/diensten.json` (overal tegelijk, ook in de voorwaarden) |
+| films toevoegen | `data/reels.json` + drie bestanden in `src/reels/`: `<id>.mp4` (720 × 1280), `<id>-kort.mp4` (6 s, zonder geluid, 360 × 640), `<id>.webp` |
+| teksten van start, reels, 3D, contact | `src/teksten-diensten.mjs` |
+| voorwaarden en privacy | `src/voorwaarden.mjs` (verhoog `VERSIE`) |
+
+Films die nog op toestemming wachten, staan met hun eigen `reels.json` in `src/reels-wacht/`
+(niet in git) en komen alleen in het lokale voorbeeld. Is er toestemming: bestanden naar
+`src/reels/` verplaatsen, de regel naar `data/reels.json` en `wacht` weghalen.
 
 ## Hoe een aanvraag verloopt
 
@@ -61,7 +77,7 @@ node tools/foto.mjs http://localhost:8799/nl/ /tmp/x.jpg --breed 390   # meldt o
         │                     draait elke 5 min via launchd (launchd/be.e-productseurope.aanvragen.plist,
         │                     sinds 23 okt 2026; log in logs/aanvragen.log)
         └── maakt een Zendesk-ticket met tag epeurope-aanvraag + epeurope-<firma>
-            en vinkt de aanvraag af in KV
+            (een vraag over een dienst: epeurope-dienst) en vinkt de aanvraag af in KV
 ```
 
 Waarom zo: het oude formulier opende een `mailto:`-venster en meldde daarna **altijd**
@@ -93,10 +109,12 @@ De aparte Worker in `worker/` is er voor wie liever los van Pages uitrolt
 ## Regels die in de code zitten
 
 - Geen FSC of PEFC, in geen enkele taal.
-- Nooit "wij maken/produceren" — wél "wij leveren zelf, met eigen bestelwagens".
+- Over meubelen nooit "wij maken/produceren" — wél "wij leveren zelf, met eigen bestelwagens".
 - Levertermijnen alleen uit `data/groep.json › levering`; nooit een nieuw cijfer.
 - Geen rekeningnummers (die stonden openbaar op de oude Belgische én Duitse pagina).
-- Geen prijzen.
+- Geen prijzen van meubelen. Diensten wel: de prijs van een reel staat in `data/diensten.json`.
+- Diensten levert en factureert E-Products Europe BV, voor elk land.
+- Geen film van een klant zonder toestemming.
 - Gewichten altijd met "ca." — het Shopify-gewicht is Peters eigen opgave en staat
   soms bewust hoger.
 - Spreekt de productnaam de gemeten maat tegen, dan komt er "op aanvraag" te staan en
@@ -108,9 +126,9 @@ De aparte Worker in `worker/` is er voor wie liever los van Pages uitrolt
 | map | wat |
 |---|---|
 | `data/` | `groep.json` (met de hand, bevestigde feiten) · `producten.json` (gegenereerd) · `beelden.json` (welke foto's, en welke bewust niet) |
-| `src/` | `teksten.mjs` (alle vier de talen naast elkaar) · `stijl.css` |
+| `src/` | `teksten.mjs` + `teksten-diensten.mjs` (vier talen naast elkaar) · `voorwaarden.mjs` · `stijl.css` · `diensten.js` · `reels/` · `wereld/` · `winkels/` |
 | `scripts/` | bouwen, productdata, vervangers, aanvragen ophalen |
 | `worker/` | de aanvraagverwerking (ook als losse Worker uit te rollen) |
 | `functions/` | koppelt `/api/*` aan de Worker op Cloudflare Pages |
 | `vervangers/` | index.html voor de twee oude folders → doorverwijzing naar de koepel |
-| `public/` | het resultaat (niet in git) |
+| `public/` | het resultaat (in git, gaat live bij een push naar `main`) |

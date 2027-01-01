@@ -2,10 +2,11 @@
 // Zo is in één oogopslag te zien of een vertaling ontbreekt (t() weigert dan te bouwen).
 //
 // REGELS (uit CLAUDE.md en de geheugennota's) — niet overtreden:
-//  · nooit "wij maken/produceren/fabriceren", geen "werkplaats/atelier" — wél "wij leveren zelf, met eigen bestelwagens"
+//  · over MEUBELEN nooit "wij maken/produceren/fabriceren", geen "werkplaats/atelier" — wél "wij leveren zelf, met eigen bestelwagens"
 //  · nooit FSC of PEFC, in geen enkele taal
 //  · geen levertermijn verzinnen: alleen de cijfers uit data/groep.json › levering
-//  · geen prijzen, geen rekeningnummers, geen telefoonnummer
+//  · geen prijzen van meubelen, geen rekeningnummers, geen telefoonnummer
+//    (de prijs van een reel mag wel: data/diensten.json)
 //  · geen toonzaal (sinds 2 okt 2026 niet meer) — wél "afhalen in Lebbeke"
 //  · cijfers alleen uit data/groep.json › feiten (door Peter bevestigd)
 //
@@ -13,6 +14,8 @@
 
 // Engels is de hoofdtaal (Peter, 1 okt 2026): / stuurt naar /en/ en de taalkiezer
 // zet Engels vooraan. Nederlands, Frans en Duits zijn de bijtalen.
+import { TD } from './teksten-diensten.mjs';
+
 export const TALEN = ['en', 'nl', 'fr', 'de'];
 export const HOOFDTAAL = 'en';
 
@@ -45,11 +48,9 @@ export const T = {
     de: 'Gartenmöbel aus Holz in Europa',
     en: 'Wooden garden furniture across Europe',
   },
-  'site.kenmerk': { nl: 'HOUTGROEP · BE · DE · FR', fr: 'GROUPE BOIS · BE · DE · FR', de: 'HOLZGRUPPE · BE · DE · FR', en: 'WOOD GROUP · BE · DE · FR' },
 
   'nav.groep': { nl: 'De groep', fr: 'Le groupe', de: 'Die Gruppe', en: 'The group' },
   'nav.winkels': { nl: 'Onze winkels', fr: 'Nos boutiques', de: 'Unsere Shops', en: 'Our shops' },
-  'nav.zakelijk': { nl: 'Zakelijk', fr: 'Professionnels', de: 'Geschäftskunden', en: 'Business' },
   'nav.documenten': { nl: 'Documenten', fr: 'Documents', de: 'Unterlagen', en: 'Documents' },
   'nav.taal': { nl: 'Taal', fr: 'Langue', de: 'Sprache', en: 'Language' },
   'nav.hoofd': { nl: 'Hoofdmenu', fr: 'Menu principal', de: 'Hauptmenü', en: 'Main menu' },
@@ -57,52 +58,11 @@ export const T = {
   'nav.menu': { nl: 'Menu', fr: 'Menu', de: 'Menü', en: 'Menu' },
 
   // ─── startpagina ─────────────────────────────────────────────────────────
-  'home.titel': {
-    nl: 'E-Products Europe — de groep achter onze webwinkels',
-    fr: 'E-Products Europe — le groupe derrière nos boutiques',
-    de: 'E-Products Europe — die Gruppe hinter unseren Shops',
-    en: 'E-Products Europe — the group behind our web shops',
-  },
-  'home.meta': {
-    nl: 'E-Products Europe is de groep achter {n} webwinkels in België, Nederland, Duitsland en Frankrijk, met e-woodproducts.com als hoofdwinkel. Houten picknicktafels, tuinbanken, biertafels en meubels voor binnen, geleverd met onze eigen bestelwagens.',
-    fr: 'E-Products Europe est le groupe derrière {n} boutiques en ligne en Belgique, aux Pays-Bas, en Allemagne et en France, avec e-woodproducts.com comme boutique principale. Tables de pique-nique, bancs, tables de brasserie et meubles d’intérieur en bois, livrés par nos propres camionnettes.',
-    de: 'E-Products Europe ist die Gruppe hinter {n} Online-Shops in Belgien, den Niederlanden, Deutschland und Frankreich, mit e-woodproducts.com als Hauptshop. Picknicktische, Gartenbänke, Biertische und Innenmöbel aus Holz, geliefert mit unseren eigenen Lieferwagen.',
-    en: 'E-Products Europe is the group behind {n} web shops in Belgium, the Netherlands, Germany and France, with e-woodproducts.com as the main shop. Wooden picnic tables, garden benches, beer tables and indoor furniture, delivered in our own vans.',
-  },
-  'home.live': { nl: '{n} winkels online', fr: '{n} boutiques en ligne', de: '{n} Shops online', en: '{n} shops online' },
-  'home.kop1': { nl: 'Eén houtgroep.', fr: 'Un seul groupe.', de: 'Eine Holzgruppe.', en: 'One wood group.' },
-  'home.kop2': { nl: '{n} webwinkels.', fr: '{n} boutiques.', de: '{n} Online-Shops.', en: '{n} web shops.' },
-  'home.lood': {
-    nl: 'Van picknicktafel tot salontafel. E-Products Europe is de groep achter webwinkels in België, Nederland, Duitsland en Frankrijk — grote stukken brengen we zelf, met onze eigen bestelwagens.',
-    fr: 'De la table de pique-nique à la table basse. E-Products Europe est le groupe derrière des boutiques en ligne en Belgique, aux Pays-Bas, en Allemagne et en France — les grandes pièces, nous les livrons nous-mêmes, avec nos propres camionnettes.',
-    de: 'Vom Picknicktisch bis zum Couchtisch. E-Products Europe ist die Gruppe hinter Online-Shops in Belgien, den Niederlanden, Deutschland und Frankreich — große Stücke liefern wir selbst, mit unseren eigenen Lieferwagen.',
-    en: 'From picnic table to coffee table. E-Products Europe is the group behind web shops in Belgium, the Netherlands, Germany and France — and we deliver the large pieces ourselves, in our own vans.',
-  },
-  'home.knop.winkel': { nl: 'Vind uw winkel', fr: 'Trouvez votre boutique', de: 'Ihren Shop finden', en: 'Find your shop' },
-  'home.knop.zakelijk': {
-    nl: 'Offerte voor organisaties',
-    fr: 'Devis pour les organisations',
-    de: 'Angebot für Organisationen',
-    en: 'Quote for organisations',
-  },
   'cijfer.winkels': { nl: 'Webwinkels', fr: 'Boutiques', de: 'Online-Shops', en: 'Web shops' },
   'cijfer.sinds': { nl: 'Actief sinds', fr: 'Actifs depuis', de: 'Aktiv seit', en: 'Active since' },
   'cijfer.bestellingen': { nl: 'Bestellingen', fr: 'Commandes', de: 'Bestellungen', en: 'Orders' },
   'cijfer.magazijn': { nl: 'Magazijnen', fr: 'D’entrepôts', de: 'Lagerfläche', en: 'Of warehousing' },
-  'home.muur.label': {
-    nl: 'Schermafdrukken van onze webwinkels',
-    fr: 'Captures d’écran de nos boutiques',
-    de: 'Screenshots unserer Online-Shops',
-    en: 'Screenshots of our web shops',
-  },
-  'home.muur.stand': {
-    nl: 'echte schermafdrukken · {datum}',
-    fr: 'vraies captures · {datum}',
-    de: 'echte Screenshots · {datum}',
-    en: 'real screenshots · {datum}',
-  },
 
-  'kiezer.opschrift': { nl: 'Winkelkiezer', fr: 'Choisir sa boutique', de: 'Shop-Finder', en: 'Shop finder' },
   'kiezer.kop': { nl: 'Waar woont u?', fr: 'Où habitez-vous ?', de: 'Wo wohnen Sie?', en: 'Where do you live?' },
   'kiezer.tekst': {
     nl: 'Elk land heeft zijn eigen winkel, met prijzen en levering voor dat land. Kies het uwe — wij sturen u naar de juiste.',
@@ -110,35 +70,11 @@ export const T = {
     de: 'Jedes Land hat seinen eigenen Shop, mit Preisen und Lieferung für dieses Land. Wählen Sie Ihres — wir leiten Sie zum richtigen.',
     en: 'Each country has its own shop, with prices and delivery for that country. Pick yours — we will send you to the right one.',
   },
-  'kiezer.alle': { nl: 'Alle {n} winkels bekijken →', fr: 'Voir les {n} boutiques →', de: 'Alle {n} Shops ansehen →', en: 'See all {n} shops →' },
   'kiezer.meer': { nl: '+ {n} gespecialiseerde winkels', fr: '+ {n} boutiques spécialisées', de: '+ {n} Fachshops', en: '+ {n} specialist shops' },
   'kiezer.meer1': { nl: '+ {naam}', fr: '+ {naam}', de: '+ {naam}', en: '+ {naam}' },
   'kiezer.lu': { nl: 'Levering met onze eigen bus', fr: 'Livré par notre camionnette', de: 'Lieferung mit eigenem Wagen', en: 'Delivered in our own van' },
   'kiezer.at': { nl: 'Via onze Duitse vennootschap', fr: 'Via notre société allemande', de: 'Über unsere deutsche Gesellschaft', en: 'Via our German company' },
   'kiezer.eu': { nl: 'Andere landen', fr: 'Autres pays', de: 'Andere Länder', en: 'Other countries' },
-
-  'wereld.buiten.label': { nl: 'Buiten', fr: 'Extérieur', de: 'Draußen', en: 'Outdoor' },
-  'wereld.binnen.label': { nl: 'Binnen', fr: 'Intérieur', de: 'Drinnen', en: 'Indoor' },
-  'wereld.buiten.kop': { nl: 'Tuintafels voor twaalf.', fr: 'Des tables de jardin pour douze.', de: 'Gartentische für zwölf.', en: 'Garden tables for twelve.' },
-  'wereld.binnen.kop': { nl: 'Meubels voor één rustige hoek.', fr: 'Des meubles pour un coin tranquille.', de: 'Möbel für eine ruhige Ecke.', en: 'Furniture for one quiet corner.' },
-  'chip.picknick': { nl: 'Picknicktafels', fr: 'Tables de pique-nique', de: 'Picknicktische', en: 'Picnic tables' },
-  'chip.bier': { nl: 'Biertafels', fr: 'Tables de brasserie', de: 'Biertische', en: 'Beer tables' },
-  'chip.teak': { nl: 'Teakbanken', fr: 'Bancs en teck', de: 'Teakbänke', en: 'Teak benches' },
-  'chip.tuinbank': { nl: 'Tuinbanken', fr: 'Bancs de jardin', de: 'Gartenbänke', en: 'Garden benches' },
-  'chip.olie': { nl: 'Houtolie', fr: 'Huile pour bois', de: 'Holzöl', en: 'Wood oil' },
-  'chip.salon': { nl: 'Salontafels', fr: 'Tables basses', de: 'Couchtische', en: 'Coffee tables' },
-  'chip.kast': { nl: 'Kasten', fr: 'Rangements', de: 'Schränke', en: 'Cabinets' },
-
-  'netwerk.opschrift': { nl: 'Het netwerk', fr: 'Le réseau', de: 'Das Netzwerk', en: 'The network' },
-  'netwerk.kop': {
-    nl: 'Elke winkel zijn eigen specialiteit. Eén groep erachter.',
-    fr: 'Chaque boutique sa spécialité. Un seul groupe derrière.',
-    de: 'Jeder Shop mit eigener Spezialität. Eine Gruppe dahinter.',
-    en: 'Every shop its own speciality. One group behind them.',
-  },
-  'netwerk.hoofd': { nl: 'Hoofdwinkel', fr: 'Boutique principale', de: 'Hauptshop', en: 'Main shop' },
-  'netwerk.naar': { nl: 'Naar de winkel ↗', fr: 'Vers la boutique ↗', de: 'Zum Shop ↗', en: 'Visit the shop ↗' },
-  'netwerk.alle': { nl: 'Bekijk alle {n} winkels →', fr: 'Voir les {n} boutiques →', de: 'Alle {n} Shops ansehen →', en: 'See all {n} shops →' },
 
   'zakband.opschrift': {
     nl: 'Voor gemeenten, scholen, verenigingen en bedrijven',
@@ -579,19 +515,12 @@ export const T = {
   'doc.lijn.tuinbank': { nl: 'Tuinbanken', fr: 'Bancs de jardin', de: 'Gartenbänke', en: 'Garden benches' },
 
   // ─── voettekst ───────────────────────────────────────────────────────────
-  'voet.groep': {
-    nl: 'De groep achter onze webwinkels in België, Nederland, Duitsland en Frankrijk.',
-    fr: 'Le groupe derrière nos boutiques en Belgique, aux Pays-Bas, en Allemagne et en France.',
-    de: 'Die Gruppe hinter unseren Shops in Belgien, den Niederlanden, Deutschland und Frankreich.',
-    en: 'The group behind our web shops in Belgium, the Netherlands, Germany and France.',
-  },
   'voet.alle': { nl: '+ alle andere winkels', fr: '+ toutes les autres boutiques', de: '+ alle weiteren Shops', en: '+ all other shops' },
   'voet.firmas': { nl: 'Vennootschappen', fr: 'Sociétés', de: 'Gesellschaften', en: 'Companies' },
   'voet.contact': { nl: 'Contact', fr: 'Contact', de: 'Kontakt', en: 'Contact' },
   'voet.afhalen': { nl: 'Magazijn en afhalen: Lebbeke', fr: 'Entrepôt et retrait : Lebbeke', de: 'Lager und Abholung: Lebbeke', en: 'Warehouse and collection: Lebbeke' },
   'voet.gegevens': { nl: 'Technische gegevens', fr: 'Données techniques', de: 'Technische Daten', en: 'Technical details' },
 };
-
 
 // Houtsoorten. Vuren en grenen zijn NIET uitwisselbaar (feedback-materiaalclaims):
 // vuren = spruce/Fichte/épicéa · grenen = pine/Kiefer/pin.
@@ -609,6 +538,9 @@ export function houtsoort(waarde, taal) {
   const sleutel = String(waarde).toLowerCase().trim();
   return HOUT[sleutel]?.[taal] || waarde;
 }
+
+// De teksten van het servicecenter (start, reels, 3D-werelden, contact) staan apart.
+Object.assign(T, TD);
 
 export function t(sleutel, taal, vars) {
   const r = T[sleutel];

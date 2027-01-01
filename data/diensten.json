@@ -1,0 +1,23 @@
+{
+  "_uitleg": "De diensten van het servicecenter: wat ze kosten en wat erin zit. De teksten staan in src/teksten-diensten.mjs, de voorwaarden in src/voorwaarden.mjs. Wijzigt hier een cijfer, dan verandert het overal op de site.",
+  "volgorde": ["reel", "week", "wereld", "web"],
+  "reel": {
+    "prijs": 100,
+    "_prijs": "Peter, 1 jan 2027: 100 euro per reel. Wij vermelden 'excl. btw' omdat de dienst voor bedrijven is.",
+    "breed": 720,
+    "hoog": 1280,
+    "van": 10,
+    "tot": 20,
+    "modellen": 3,
+    "rondes": 1,
+    "dagen": 7,
+    "_afspraken": "modellen, rondes en dagen: voorstel van 1 jan 2027, zie PLAN-SERVICECENTER.md punt 6"
+  },
+  "wereld": {
+    "stad_vanaf": 19,
+    "_stad_vanaf": "prijs van 'Etalage' op www.we-kopen.be, nagekeken 1 jan 2027. Verandert die daar, pas hem hier aan.",
+    "stad_url": "https://www.we-kopen.be/",
+    "winkel_url": "https://www.we-kopen.be/ewood",
+    "showroom_url": "https://www.e-woodproducts.com/pages/onze-showroom"
+  }
+}

@@ -3,19 +3,23 @@
 //
 //   node scripts/bouw.mjs
 //
-// Ontwerp okt 2026 ("Eén houtgroep", Claude Design-canvas "E-Products Europe herontwerp").
-// Per taal vijf pagina's (start · winkels · zakelijk · groep · documenten), plus robots.txt,
-// sitemap.xml en een taalkiezer op /. Alles statisch; het formulier praat met de
+// Ontwerp okt 2026 ("Eén houtgroep"), jan 2027 uitgebreid tot servicecenter (zie
+// PLAN-SERVICECENTER.md en het Claude Design-canvas "E-Products Europe als servicecenter").
+// De dienstenpagina's (start · reels · 3D-werelden · contact · voorwaarden · privacy) staan in
+// scripts/diensten.mjs; winkels · zakelijk · groep · documenten hieronder. Plus robots.txt,
+// sitemap.xml en een taalkiezer op /. Alles statisch; de formulieren praten met de
 // Cloudflare Worker uit worker/.
 
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TALEN, TAALNAAM, t, land, houtsoort } from '../src/teksten.mjs';
+import { maakDiensten } from './diensten.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const WORTEL = join(HIER, '..');
-const UIT = join(WORTEL, 'public');
+const UIT = process.env.EPEUROPE_UIT || join(WORTEL, 'public'); // scripts/voorbeeld.mjs bouwt elders
 const SITE = 'https://www.e-productseurope.com';
 
 // Waar het formulier zijn aanvraag naartoe stuurt.
@@ -53,14 +57,21 @@ const getal = (n, taal) => new Intl.NumberFormat(LOCALE[taal]).format(n);
 const datum = (iso, taal) =>
   new Intl.DateTimeFormat(LOCALE[taal], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
 const F = groep.feiten;
+// Stempel achter stijl en script, zodat een bezoeker na een wijziging nooit een oude versie ziet.
+const stempel = (pad) => createHash('sha1').update(readFileSync(join(WORTEL, pad))).digest('hex').slice(0, 8);
 
 // De pagina's, met per taal hun eigen pad (zodat de URL leesbaar is in elke taal).
 const PAGINAS = [
   { id: 'start', pad: { nl: '', fr: '', de: '', en: '' } },
+  { id: 'reels', pad: { nl: 'reels', fr: 'reels', de: 'reels', en: 'reels' } },
+  { id: 'wereld', pad: { nl: '3d-werelden', fr: 'mondes-3d', de: '3d-welten', en: '3d-worlds' } },
   { id: 'winkels', pad: { nl: 'winkels', fr: 'boutiques', de: 'shops', en: 'shops' } },
   { id: 'zakelijk', pad: { nl: 'zakelijk', fr: 'professionnels', de: 'geschaeftskunden', en: 'business' } },
   { id: 'groep', pad: { nl: 'groep', fr: 'groupe', de: 'gruppe', en: 'group' } },
   { id: 'documenten', pad: { nl: 'documenten', fr: 'documents', de: 'unterlagen', en: 'documents' } },
+  { id: 'contact', pad: { nl: 'contact', fr: 'contact', de: 'kontakt', en: 'contact' } },
+  { id: 'voorwaarden', pad: { nl: 'voorwaarden', fr: 'conditions', de: 'bedingungen', en: 'terms' } },
+  { id: 'privacy', pad: { nl: 'privacy', fr: 'vie-privee', de: 'datenschutz', en: 'privacy' } },
 ];
 
 const url = (taal, paginaId) => {
@@ -105,14 +116,14 @@ function taalTekst(w, taal) {
 
 // ── de pagina-omhulling ─────────────────────────────────────────────────────
 
-function pagina({ taal, paginaId, titel, meta, inhoud, extraHoofd = '' }) {
+function pagina({ taal, paginaId, titel, meta, inhoud, extraHoofd = '', ogBeeld = '' }) {
   const hreflang = TALEN.map(
     (l) => `  <link rel="alternate" hreflang="${l}" href="${SITE}${url(l, paginaId)}">`
   ).join('\n');
 
-  const menu = ['winkels', 'zakelijk', 'groep', 'documenten'];
+  const menu = ['reels', 'wereld', 'winkels', 'zakelijk', 'groep'];
   const navLinks = menu
-    .map((p) => `<a href="${url(taal, p)}"${p === paginaId ? ' aria-current="page"' : ''}>${esc(t(`nav.${p === 'groep' ? 'groep' : p}`, taal))}</a>`)
+    .map((p) => `<a href="${url(taal, p)}"${p === paginaId ? ' aria-current="page"' : ''}>${esc(t(`nav.${p}`, taal))}</a>`)
     .join('\n        ');
 
   const talen = TALEN.map((l) => {
@@ -142,14 +153,14 @@ ${hreflang}
   <meta property="og:description" content="${esc(meta)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${SITE}${url(taal, paginaId)}">
-  <meta property="og:image" content="${beeld('hero', 1200)}">
+  <meta property="og:image" content="${ogBeeld ? SITE + ogBeeld : beeld('hero', 1200)}">
   <meta property="og:locale" content="${taal}">
   <meta name="theme-color" content="#F3F4F0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.shopify.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/stijl.css">
+  <link rel="stylesheet" href="/stijl.css?v=${stempel('src/stijl.css')}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="msvalidate.01" content="72A0E590C5D434F652C1E4256F2B418C">
   <script>document.documentElement.className += ' js';</script>
@@ -166,12 +177,12 @@ ${extraHoofd}</head>
       </nav>
       <div class="kop__rechts">
         <div class="talen" role="group" aria-label="${esc(t('nav.taal', taal))}">${talen}</div>
-        <a class="knop knop--groen knop--klein kop__cta" href="${url(taal, 'zakelijk')}#aanvraag">${esc(t('nav.cta', taal))}</a>
+        <a class="knop knop--groen knop--klein kop__cta" href="${url(taal, 'contact')}"><span class="kop__lang">${esc(t('nav.vraag', taal))}</span><span class="kop__kort">${esc(t('nav.contact', taal))}</span></a>
         <details class="gsmmenu">
           <summary aria-label="${esc(t('nav.menu', taal))}">${ICOON.menu}</summary>
           <nav class="gsmmenu__paneel" aria-label="${esc(t('nav.hoofd', taal))}">
             ${navLinks}
-            <a class="knop knop--groen" href="${url(taal, 'zakelijk')}#aanvraag">${esc(t('nav.cta', taal))}</a>
+            <a class="knop knop--groen" href="${url(taal, 'contact')}">${esc(t('nav.vraag', taal))}</a>
             <div class="talen gsmmenu__talen" role="group" aria-label="${esc(t('nav.taal', taal))}">${talen}</div>
           </nav>
         </details>
@@ -186,6 +197,15 @@ ${inhoud}
       <div>
         <div class="voet__merk">${logo(36, '#2E6B3E')}<span>${esc(t('site.naam', taal))}</span></div>
         <p>${esc(t('voet.groep', taal))}</p>
+      </div>
+      <div>
+        <h2>${esc(t('voet.diensten', taal))}</h2>
+        <ul>
+          <li><a href="${url(taal, 'reels')}">${esc(t('nav.reels', taal))}</a></li>
+          <li><a href="${url(taal, 'reels')}#aanbod">${esc(t('dienst.week', taal))}</a></li>
+          <li><a href="${url(taal, 'wereld')}">${esc(t('nav.wereld', taal))}</a></li>
+          <li><a href="${url(taal, 'zakelijk')}">${esc(t('nav.zakelijk', taal))}</a></li>
+        </ul>
       </div>
       <div>
         <h2>${esc(t('nav.winkels', taal))}</h2>
@@ -203,16 +223,16 @@ ${inhoud}
       <div>
         <h2>${esc(t('voet.contact', taal))}</h2>
         <ul>
+          <li><a href="${url(taal, 'contact')}">${esc(t('nav.vraag', taal))}</a></li>
           <li><a href="mailto:${groep.koepel.contact}">${esc(groep.koepel.contact)}</a></li>
-          <li>${esc(t('voet.afhalen', taal))}</li>
           <li><a href="${url(taal, 'zakelijk')}#aanvraag">${esc(t('nav.cta', taal))}</a></li>
-          <li><a href="${url(taal, 'documenten')}">${esc(t('voet.gegevens', taal))}</a></li>
+          <li>${esc(t('voet.afhalen', taal))}</li>
         </ul>
       </div>
     </div>
     <div class="voet__slot">
       <span>© ${new Date().getFullYear()} ${esc(t('site.naam', taal))} · BV · GmbH · SARL</span>
-      <span class="mono">e-productseurope.com</span>
+      <span class="voet__links"><a href="${url(taal, 'voorwaarden')}">${esc(t('nav.voorwaarden', taal))}</a><a href="${url(taal, 'privacy')}">${esc(t('nav.privacy', taal))}</a><a href="${url(taal, 'documenten')}">${esc(t('voet.gegevens', taal))}</a></span>
     </div>
   </footer>
   <script>
@@ -304,26 +324,10 @@ function routekaarten(taal) {
     .join('\n        ');
 }
 
-// ── startpagina ─────────────────────────────────────────────────────────────
+// ── blokken die de start en de winkelpagina delen ───────────────────────────
 
-function startPagina(taal) {
-  // De winkelmuur: alle winkels over drie kolommen, elke kolom twee keer na elkaar
-  // zodat de beweging naadloos rondloopt.
-  const kolommen = [[], [], []];
-  WINKELS.forEach((w, i) => kolommen[i % 3].push(w));
-  const muur = kolommen
-    .map((kol) => {
-      const tegels = kol.concat(kol)
-        .map((w, i) => `<div class="tegel">${balk(w)}${img(schot(w, 'muur'), MATEN.muur, '', i >= kol.length ? ' loading="lazy"' : '')}</div>`)
-        .join('');
-      return `<div class="muur__kol"><div class="muur__band">${tegels}</div></div>`;
-    })
-    .join('\n        ');
-
-  const band = WINKELS.concat(WINKELS)
-    .map((w, i) => `<a class="lopend__item" href="${w.url}" rel="noopener"${i >= N ? ' aria-hidden="true" tabindex="-1"' : ''}>${esc(w.naam)}</a>`)
-    .join('');
-
+// Winkelkiezer: stond tot jan 2027 op de start, nu bovenaan de winkelpagina.
+function landenBlok(taal) {
   // Winkelkiezer: per land de winkel waar we naartoe sturen, plus hoeveel gespecialiseerde winkels er nog zijn.
   const com = winkel('e-woodproducts.com');
   const ookVoor = (code, hoofd) => WINKELS.filter((w) => w !== hoofd && w.landen.includes(code));
@@ -354,111 +358,25 @@ function startPagina(taal) {
         </a>`
     )
     .join('\n        ');
-
-  const chips = (sleutels) => sleutels.map((s) => `<span class="chip-glas">${esc(t(`chip.${s}`, taal))}</span>`).join('');
-
-  const uitgelicht = ['picknicktafel-kopen.be', 'restol-houtolie.be', 'bancsenteck.fr', 'maery.fr']
-    .map(winkel)
-    .map(
-      (w) => `<a class="minikaart" href="${w.url}" rel="noopener">
-            ${img(schot(w, 'desk'), MATEN.desk, t('winkels.schot', taal, { naam: w.naam }), ' loading="lazy"')}
-            <span class="minikaart__dom">${esc(w.naam)}</span>
-            <span class="minikaart__wat">${esc(w.wat[taal])}</span>
-          </a>`
-    )
-    .join('\n          ');
-
-  const punten = ['offerte', 'bestelbon', 'levering', 'aanbesteding']
-    .map((p) => `<li>${ICOON.vink('#F0A43A')}<span>${esc(t(`zakelijk.punt.${p}`, taal))}</span></li>`)
-    .join('\n          ');
-
-  const inhoud = `  <section class="held">
-    <div>
-      <p class="live"><span class="puls"></span>${esc(t('home.live', taal, { n: N }))}</p>
-      <h1>${esc(t('home.kop1', taal))}<br><span class="markeer">${esc(t('home.kop2', taal, { n: N }))}</span></h1>
-      <p class="lood">${esc(t('home.lood', taal))}</p>
-      <div class="knoppen">
-        <a class="knop knop--inkt" href="${url(taal, 'winkels')}">${esc(t('home.knop.winkel', taal))} ${ICOON.pijl}</a>
-        <a class="knop knop--rand" href="${url(taal, 'zakelijk')}">${esc(t('home.knop.zakelijk', taal))}</a>
-      </div>
-      <dl class="cijfers">
-        <div><dt>${N}</dt><dd>${esc(t('cijfer.winkels', taal))}</dd></div>
-        <div><dt>${F.actief_sinds}</dt><dd>${esc(t('cijfer.sinds', taal))}</dd></div>
-        <div><dt>${getal(F.bestellingen_sinds_2011, taal)}+</dt><dd>${esc(t('cijfer.bestellingen', taal))}</dd></div>
-        <div><dt>${getal(F.magazijn_m2, taal)}&nbsp;m²</dt><dd>${esc(t('cijfer.magazijn', taal))}</dd></div>
-      </dl>
-    </div>
-    <div class="muur" role="img" aria-label="${esc(t('home.muur.label', taal))}">
-      <div class="muur__rek" aria-hidden="true">
-        ${muur}
-      </div>
-      <p class="muur__label" aria-hidden="true"><span class="puls"></span>${esc(t('home.muur.stand', taal, { datum: datum(STAND, taal) }))}</p>
-    </div>
-  </section>
-
-  <div class="lopend"><div class="lopend__rij">${band}</div></div>
-
-  <section class="sectie">
+  return `  <section class="sectie" style="padding-top:56px">
     <div class="sectiekop op">
       <div>
-        <p class="opschrift">${esc(t('kiezer.opschrift', taal))}</p>
         <h2 class="kop-l">${esc(t('kiezer.kop', taal))}</h2>
         <p class="lood">${esc(t('kiezer.tekst', taal))}</p>
       </div>
-      <a class="onderlijnd" href="${url(taal, 'winkels')}">${esc(t('kiezer.alle', taal, { n: N }))}</a>
     </div>
     <div class="landen op">
         ${landen}
     </div>
-  </section>
+  </section>`;
+}
 
-  <section class="werelden">
-    <a class="wereld op" href="${com.url}" rel="noopener">
-      <img src="${beeld('hero', 1600)}" width="2048" height="2048" alt="${esc(beeldAlt('hero', taal))}" loading="lazy" decoding="async">
-      <div class="wereld__in">
-        <span class="label">${esc(t('wereld.buiten.label', taal))}</span>
-        <h3>${esc(t('wereld.buiten.kop', taal))}</h3>
-        <div class="chips">${chips(['picknick', 'bier', 'teak', 'tuinbank', 'olie'])}</div>
-      </div>
-    </a>
-    <a class="wereld op" href="${winkel('maery.fr').url}" rel="noopener">
-      <img src="${beeld('binnen', 1200)}" width="2000" height="2000" alt="${esc(beeldAlt('binnen', taal))}" loading="lazy" decoding="async">
-      <div class="wereld__in">
-        <span class="label label--licht">${esc(t('wereld.binnen.label', taal))}</span>
-        <h3>${esc(t('wereld.binnen.kop', taal))}</h3>
-        <div class="chips">${chips(['salon', 'kast'])}<span class="chip-glas mono">maery.fr</span></div>
-      </div>
-    </a>
-  </section>
-
-  <section class="sectie">
-    <div class="op">
-      <p class="opschrift">${esc(t('netwerk.opschrift', taal))}</p>
-      <h2 class="kop-l" style="max-width:900px">${esc(t('netwerk.kop', taal))}</h2>
-    </div>
-    <div class="netwerk op">
-      <a class="hoofdkaart" href="${com.url}" rel="noopener">
-        <div class="hoofdkaart__boven">
-          <div>
-            <p class="opschrift" style="color:#F0A43A">${esc(t('netwerk.hoofd', taal))}</p>
-            <p class="hoofdkaart__naam">${esc(com.naam)}</p>
-            <p class="hoofdkaart__wat">${esc(com.wat[taal])}</p>
-          </div>
-          <span class="knop knop--amber knop--klein">${esc(t('netwerk.naar', taal))}</span>
-        </div>
-        <div class="hoofdkaart__scherm">
-          <div class="browser">${balk({ naam: 'www.e-woodproducts.com' }, true)}${img(schot(com, 'desk'), MATEN.desk, t('winkels.schot', taal, { naam: com.naam }), ' loading="lazy"')}</div>
-          ${img(schot(com, 'gsm'), MATEN.gsm, t('winkels.schot.gsm', taal, { naam: com.naam }), ' class="gsmschot" loading="lazy"')}
-        </div>
-      </a>
-      <div class="minikaarten">
-          ${uitgelicht}
-      </div>
-    </div>
-    <div class="midden"><a class="knop knop--inkt" href="${url(taal, 'winkels')}">${esc(t('netwerk.alle', taal, { n: N }))}</a></div>
-  </section>
-
-  <section class="zakband">
+// Houten meubelen voor organisaties, op de start.
+function zakband(taal) {
+  const punten = ['offerte', 'bestelbon', 'levering', 'aanbesteding']
+    .map((p) => `<li>${ICOON.vink('#F0A43A')}<span>${esc(t(`zakelijk.punt.${p}`, taal))}</span></li>`)
+    .join('\n          ');
+  return `  <section class="zakband">
     <div class="zakband__in op">
       ${ringen}
       <div>
@@ -474,18 +392,7 @@ function startPagina(taal) {
         ${routekaarten(taal)}
       </div>
     </div>
-  </section>
-
-${leveringBlok(taal)}
-`;
-  return pagina({
-    taal,
-    paginaId: 'start',
-    titel: t('home.titel', taal),
-    meta: t('home.meta', taal, { n: N }),
-    inhoud,
-    extraHoofd: organisatieLd(taal),
-  });
+  </section>`;
 }
 
 // Eén organisatie-blok met de drie vennootschappen als afdeling: zo weet Google
@@ -566,9 +473,10 @@ function winkelsPagina(taal) {
     <dl class="tellers">
       <div class="teller"><dt>${N}</dt><dd>${esc(t('winkels.online', taal))}</dd></div>
       <div class="teller"><dt>4</dt><dd>${esc(t('winkels.landen', taal))}</dd></div>
-      <div class="teller"><dt>${BINNENKORT.length}</dt><dd>${esc(t('winkels.binnenkort', taal))}</dd></div>
-    </dl>
+${BINNENKORT.length ? `      <div class="teller"><dt>${BINNENKORT.length}</dt><dd>${esc(t('winkels.binnenkort', taal))}</dd></div>\n` : ''}    </dl>
   </section>
+
+${landenBlok(taal)}
 
   <section class="wrap" style="padding-top:40px">
     <h2 class="kop-m" style="font-size:28px">${esc(t('winkels.hoofd.kop', taal))}</h2>
@@ -591,7 +499,7 @@ function winkelsPagina(taal) {
   </section>
 
   <section class="wrap" style="padding-top:16px;padding-bottom:96px">
-    <div class="firmagroep" style="margin-top:40px">
+${BINNENKORT.length ? `    <div class="firmagroep" style="margin-top:40px">
       <div class="firmagroep__kop gestippeld">
         <h2 class="kop-m">${esc(t('winkels.binnenkort', taal))}</h2>
         <span class="zacht">${esc(t('winkels.binnenkort.tekst', taal))}</span>
@@ -599,8 +507,7 @@ function winkelsPagina(taal) {
       <div class="winkelraster">
         ${straks}
       </div>
-    </div>
-    <p class="mono zacht" style="font-size:12.5px;margin-top:28px">${esc(t('winkels.stand', taal, { datum: datum(STAND, taal) }))}</p>
+    </div>\n` : ''}    <p class="mono zacht" style="font-size:12.5px;margin-top:28px">${esc(t('winkels.stand', taal, { datum: datum(STAND, taal) }))}</p>
   </section>
 
   <section class="donkerband">
@@ -1105,7 +1012,7 @@ function taalkiezer() {
   const rijen = TALEN.map(
     (l) => `      <a class="landtegel" href="${url(l, 'start')}" hreflang="${l}" lang="${l}">
         <span class="landtegel__code">${l.toUpperCase()}</span>
-        <span class="landtegel__onder"><span class="landtegel__naam">${esc(TAALNAAM[l])}</span><span class="landtegel__ook">${esc(t('home.kop1', l))} ${esc(t('home.kop2', l, { n: N }))}</span></span>
+        <span class="landtegel__onder"><span class="landtegel__naam">${esc(TAALNAAM[l])}</span><span class="landtegel__ook">${esc(t('home.kop1', l))} ${esc(t('home.kop2', l))}</span></span>
       </a>`
   ).join('\n');
   const hreflang = TALEN.map(
@@ -1117,12 +1024,12 @@ function taalkiezer() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>E-Products Europe</title>
-  <meta name="description" content="${esc(t('home.meta', 'en', { n: N }))}">
+  <meta name="description" content="${esc(t('home.meta', 'en', { n: N, prijs: lees('data/diensten.json').reel.prijs }))}">
   <link rel="canonical" href="${SITE}/en/">
 ${hreflang}
   <link rel="alternate" hreflang="x-default" href="${SITE}/en/">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/stijl.css">
+  <link rel="stylesheet" href="/stijl.css?v=${stempel('src/stijl.css')}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script>
     // Stuur de bezoeker meteen naar zijn taal. Werkt JavaScript niet, dan blijft
@@ -1172,8 +1079,13 @@ if (ontbreekt.length) {
 rmSync(UIT, { recursive: true, force: true });
 mkdirSync(UIT, { recursive: true });
 
+const diensten = maakDiensten({
+  WORTEL, SITE, API_BASIS, lees, groep, WINKELS, N, F, t, land, esc, url, pagina, img, ICOON, balk, schot, MATEN,
+  beeld, beeldAlt, winkel, firma, getal, datum, organisatieLd, zakband, ringen, stempel,
+});
+
 const bouwers = {
-  start: startPagina,
+  ...diensten.bouwers,
   winkels: winkelsPagina,
   zakelijk: zakelijkPagina,
   groep: groepPagina,
@@ -1194,6 +1106,12 @@ for (const taal of TALEN) {
 schrijf('index.html', taalkiezer());
 cpSync(join(WORTEL, 'src/stijl.css'), join(UIT, 'stijl.css'));
 cpSync(BEELDMAP, join(UIT, 'winkels'), { recursive: true });
+cpSync(join(WORTEL, 'src/diensten.js'), join(UIT, 'diensten.js'));
+cpSync(join(WORTEL, 'src/wereld'), join(UIT, 'wereld'), { recursive: true });
+// Alleen films die getoond mogen worden; wat op toestemming wacht, gaat niet mee.
+for (const r of diensten.REELS)
+  for (const s of ['.mp4', '-kort.mp4', '.webp']) cpSync(join(diensten.bronmap(r), r.id + s), join(UIT, 'reels', r.id + s));
+cpSync(join(WORTEL, 'src/reels/deelbeeld.jpg'), join(UIT, 'reels/deelbeeld.jpg'));
 
 // Het merkteken als icoon: dezelfde jaarringen als in de kop.
 schrijf(

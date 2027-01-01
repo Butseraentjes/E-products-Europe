@@ -1,6 +1,6 @@
 {
   "_uitleg": "Alle webwinkels van de groep, voor de winkelpagina en de winkelmuur op de start. Eén regel per winkel. 'beeld' = voorvoegsel van de schermafdrukken in src/winkels/ (<beeld>-desk.webp 960 px, -muur.webp 480 px, -gsm.webp 300 px). Nieuwe winkel: regel toevoegen + drie beelden maken (zie README, 'Schermafdrukken vernieuwen').",
-  "_stand": "2026-10-24 — elke winkel live nagekeken (http 200) en gefotografeerd op computer (1440 px) en gsm (390 px).",
+  "_stand": "2027-01-01 — elke winkel live nagekeken (http 200). Nieuw gefotografeerd: we-kopen.be, e-woodproducts.be/.nl/.fr en meubles-de-jardin.be; de andere beelden zijn van 2026-10-24.",
   "_regels": "Geen maakclaims, geen keurmerken, geen prijzen. 'wat' beschrijft wat de winkel verkoopt, niet hoe goed hij is.",
   "soorten": ["buiten", "binnen", "olie", "zakelijk"],
   "winkels": [
@@ -16,12 +16,12 @@
     },
     {
       "naam": "e-woodproducts.be", "url": "https://www.e-woodproducts.be/", "beeld": "e-woodproducts-be",
-      "firma": "bv", "landen": ["BE"], "soort": ["buiten"], "talen": "NL",
+      "firma": "bv", "landen": ["BE"], "soort": ["buiten", "binnen"], "talen": "NL FR",
       "wat": {
-        "nl": "Picknicktafels in hout, geleverd in heel België.",
-        "fr": "Tables de pique-nique en bois, livrées dans toute la Belgique.",
-        "de": "Picknicktische aus Holz, geliefert in ganz Belgien.",
-        "en": "Wooden picnic tables, delivered across Belgium."
+        "nl": "Houten tuinmeubelen, geleverd in heel België.",
+        "fr": "Meubles de jardin en bois, livrés dans toute la Belgique.",
+        "de": "Gartenmöbel aus Holz, geliefert in ganz Belgien.",
+        "en": "Wooden garden furniture, delivered across Belgium."
       }
     },
     {
@@ -32,6 +32,16 @@
         "fr": "Tables de pique-nique en bois, livrées en Belgique.",
         "de": "Französischsprachiger Picknick-Shop für Belgien.",
         "en": "French-language picnic table shop for Belgium."
+      }
+    },
+    {
+      "naam": "meubles-de-jardin.be", "url": "https://www.meubles-de-jardin.be/", "beeld": "meubles-de-jardin-be",
+      "firma": "bv", "landen": ["BE"], "soort": ["buiten"], "talen": "FR",
+      "wat": {
+        "nl": "Een Franstalige tuinmeubelwinkel voor België.",
+        "fr": "Une boutique de mobilier de jardin pour la Belgique francophone.",
+        "de": "Ein französischsprachiger Gartenmöbel-Shop für Belgien.",
+        "en": "A French-language garden furniture shop for Belgium."
       }
     },
     {
@@ -96,22 +106,22 @@
     },
     {
       "naam": "we-kopen.be", "url": "https://www.we-kopen.be/", "beeld": "we-kopen-be",
-      "firma": "bv", "landen": ["BE"], "soort": ["zakelijk", "buiten"], "talen": "NL",
+      "firma": "bv", "landen": ["BE"], "soort": ["zakelijk"], "talen": "NL",
       "wat": {
-        "nl": "Het offerteloket voor scholen, gemeenten en verenigingen.",
-        "fr": "Le guichet de devis pour écoles, communes et associations.",
-        "de": "Der Angebotsschalter für Schulen, Gemeinden und Vereine.",
-        "en": "The quote desk for schools, councils and associations."
+        "nl": "Een stad in 3D, met winkels waar u zelf binnenloopt. Ook voor scholen en verenigingen.",
+        "fr": "Une ville en 3D, avec des boutiques où l’on entre soi-même. Aussi pour écoles et associations.",
+        "de": "Eine Stadt in 3D, mit Läden zum Hineingehen. Auch für Schulen und Vereine.",
+        "en": "A city in 3D, with shops you walk into yourself. Also for schools and associations."
       }
     },
     {
       "naam": "e-woodproducts.nl", "url": "https://www.e-woodproducts.nl/", "beeld": "e-woodproducts-nl",
-      "firma": "bv", "landen": ["NL"], "soort": ["buiten"], "talen": "NL",
+      "firma": "bv", "landen": ["NL"], "soort": ["buiten", "binnen"], "talen": "NL",
       "wat": {
-        "nl": "Picknicktafels, bezorgd in heel Nederland.",
-        "fr": "Tables de pique-nique, livrées dans tous les Pays-Bas.",
-        "de": "Picknicktische, geliefert in die ganzen Niederlande.",
-        "en": "Picnic tables, delivered across the Netherlands."
+        "nl": "Houten tuinmeubelen, bezorgd in heel Nederland.",
+        "fr": "Meubles de jardin en bois, livrés dans tous les Pays-Bas.",
+        "de": "Gartenmöbel aus Holz, geliefert in die ganzen Niederlande.",
+        "en": "Wooden garden furniture, delivered across the Netherlands."
       }
     },
     {
@@ -195,6 +205,16 @@
       }
     },
     {
+      "naam": "e-woodproducts.fr", "url": "https://www.e-woodproducts.fr/", "beeld": "e-woodproducts-fr",
+      "firma": "sarl", "landen": ["FR"], "soort": ["buiten", "binnen"], "talen": "FR",
+      "wat": {
+        "nl": "Houten tuinmeubelen, geleverd in Frankrijk.",
+        "fr": "Meubles de jardin en bois, livrés chez vous en France.",
+        "de": "Gartenmöbel aus Holz, geliefert in Frankreich.",
+        "en": "Wooden garden furniture, delivered in France."
+      }
+    },
+    {
       "naam": "tablesdepique-nique.fr", "url": "https://www.tablesdepique-nique.fr/", "beeld": "tablesdepique-nique-fr",
       "firma": "sarl", "landen": ["FR"], "soort": ["buiten"], "talen": "FR",
       "wat": {
@@ -225,24 +245,5 @@
       }
     }
   ],
-  "binnenkort": [
-    {
-      "naam": "e-woodproducts.fr", "beeld": "e-woodproducts-fr", "firma": "sarl", "landen": ["FR"],
-      "wat": {
-        "nl": "Voor professionals en collectiviteiten in Frankrijk: offerte en bestelbon op naam.",
-        "fr": "Pour les professionnels et les collectivités : devis et bon de commande à votre nom.",
-        "de": "Für Gewerbe und öffentliche Einrichtungen in Frankreich: Angebot und Bestellschein.",
-        "en": "For professionals and public bodies in France: quotes and purchase orders."
-      }
-    },
-    {
-      "naam": "meubles-de-jardin.be", "beeld": null, "firma": "bv", "landen": ["BE"],
-      "wat": {
-        "nl": "Een Franstalige tuinmeubelwinkel voor België.",
-        "fr": "Une boutique de mobilier de jardin pour la Belgique francophone.",
-        "de": "Ein französischsprachiger Gartenmöbel-Shop für Belgien.",
-        "en": "A French-language garden furniture shop for Belgium."
-      }
-    }
-  ]
+  "binnenkort": []
 }

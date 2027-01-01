@@ -1,4 +1,5 @@
-// Cloudflare Worker voor de zakelijke aanvragen van e-productseurope.com.
+// Cloudflare Worker voor de aanvragen van e-productseurope.com: de offerteaanvraag voor
+// meubelen en het korte formulier voor diensten (type 'dienst').
 //
 // Waarom een worker en niet enkel een mail uit de pagina: de oude site stuurde een
 // `mailto:`-link en zei daarna ALTIJD "Request Sent!". In 16.728 tickets staat geen
@@ -33,6 +34,7 @@ const FIRMANAAM = {
 const SOORTEN = ['gemeente', 'school', 'vereniging', 'camping', 'horeca', 'bedrijf', 'andere'];
 const WANNEER = ['zodra', 'datum', 'voorjaar', 'weetniet'];
 const NODIG = ['offerte', 'bestelbon', 'fiche', 'bestek', 'bezoek'];
+const DIENSTEN = ['reel', 'week', 'wereld', 'web', 'meubel', 'anders'];
 const TALEN = ['nl', 'fr', 'de', 'en'];
 
 function kuis(waarde, max = MAX.kort) {
@@ -93,6 +95,17 @@ async function aanvraag(req, env) {
     bericht: kuis(body.bericht, MAX.lang),
   };
 
+  // Het korte formulier (reels, 3D-werelden, website, gewone vraag): bedrijf en land mogen leeg.
+  const dienst = body.type === 'dienst';
+  if (dienst) {
+    a.type = 'dienst';
+    a.diensten = Array.isArray(body.diensten) ? DIENSTEN.filter((d) => body.diensten.includes(d)) : [];
+    a.bedrijf = kuis(body.bedrijf);
+    a.organisatie ||= a.bedrijf || a.naam;
+    a.producten ||= 'Dienst';
+    a.land ||= 'XX';
+  }
+
   // Server-side toetsen; de browser mag nooit het laatste woord hebben.
   const ontbreekt = [];
   if (!a.organisatie) ontbreekt.push('organisatie');
@@ -104,13 +117,15 @@ async function aanvraag(req, env) {
     return antwoord({ ok: false, fout: 'onvolledig', velden: ontbreekt }, 400, origin);
   }
 
-  const firma = ROUTERING[a.land] || 'bv';
+  // Diensten levert de BV, voor elk land. Gaat de vraag enkel over meubelen, dan beslist het land.
+  const enkelMeubel = dienst && a.diensten.length === 1 && a.diensten[0] === 'meubel';
+  const firma = dienst && !enkelMeubel ? 'bv' : ROUTERING[a.land] || 'bv';
   const dossier = {
     ...a,
     nummer: aanvraagnummer(),
     firma,
     firmanaam: FIRMANAAM[firma],
-    buiten_leveringsgebied: !ROUTERING[a.land],
+    buiten_leveringsgebied: !dienst && !ROUTERING[a.land],
     ontvangen: new Date().toISOString(),
     status: 'nieuw',
   };

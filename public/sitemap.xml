@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.e-productseurope.com/en/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/"/>
@@ -10,8 +10,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/en/reels/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/reels/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/reels/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/reels/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/reels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/en/3d-worlds/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/3d-werelden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/mondes-3d/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/3d-welten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/en/shops/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/shops/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/winkels/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/boutiques/"/>
@@ -20,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/en/business/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/business/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/zakelijk/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/professionnels/"/>
@@ -29,7 +47,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/en/group/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/group/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/groep/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/groupe/"/>
@@ -38,7 +56,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/en/documents/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/documents/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/documenten/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/documents/"/>
@@ -46,8 +64,35 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/documents/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/en/contact/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/en/terms/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/voorwaarden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/bedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/en/privacy/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/vie-privee/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/privacy/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/nl/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/"/>
@@ -55,8 +100,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/nl/reels/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/reels/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/reels/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/reels/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/reels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/nl/3d-werelden/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/3d-werelden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/mondes-3d/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/3d-welten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/nl/winkels/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/shops/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/winkels/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/boutiques/"/>
@@ -65,7 +128,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/nl/zakelijk/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/business/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/zakelijk/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/professionnels/"/>
@@ -74,7 +137,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/nl/groep/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/group/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/groep/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/groupe/"/>
@@ -83,7 +146,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/nl/documenten/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/documents/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/documenten/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/documents/"/>
@@ -91,8 +154,35 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/documents/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/nl/contact/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/nl/voorwaarden/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/voorwaarden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/bedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/nl/privacy/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/vie-privee/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/privacy/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/fr/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/"/>
@@ -100,8 +190,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/fr/reels/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/reels/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/reels/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/reels/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/reels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/fr/mondes-3d/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/3d-werelden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/mondes-3d/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/3d-welten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/fr/boutiques/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/shops/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/winkels/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/boutiques/"/>
@@ -110,7 +218,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/fr/professionnels/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/business/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/zakelijk/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/professionnels/"/>
@@ -119,7 +227,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/fr/groupe/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/group/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/groep/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/groupe/"/>
@@ -128,7 +236,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/fr/documents/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/documents/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/documenten/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/documents/"/>
@@ -136,8 +244,35 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/documents/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/fr/contact/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/fr/conditions/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/voorwaarden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/bedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/fr/vie-privee/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/vie-privee/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/privacy/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/de/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/"/>
@@ -145,8 +280,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/"/>
   </url>
   <url>
+    <loc>https://www.e-productseurope.com/de/reels/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/reels/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/reels/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/reels/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/reels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/reels/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/de/3d-welten/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/3d-werelden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/mondes-3d/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/3d-welten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/3d-worlds/"/>
+  </url>
+  <url>
     <loc>https://www.e-productseurope.com/de/shops/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/shops/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/winkels/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/boutiques/"/>
@@ -155,7 +308,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/de/geschaeftskunden/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/business/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/zakelijk/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/professionnels/"/>
@@ -164,7 +317,7 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/de/gruppe/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/group/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/groep/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/groupe/"/>
@@ -173,11 +326,38 @@
   </url>
   <url>
     <loc>https://www.e-productseurope.com/de/unterlagen/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/documents/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/documenten/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/documents/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/unterlagen/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/documents/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/de/kontakt/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/de/bedingungen/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/voorwaarden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/bedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.e-productseurope.com/de/datenschutz/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.e-productseurope.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.e-productseurope.com/nl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.e-productseurope.com/fr/vie-privee/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.e-productseurope.com/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.e-productseurope.com/en/privacy/"/>
   </url>
 </urlset>

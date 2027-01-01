@@ -4,6 +4,7 @@
 // nergens in de cloud staat.
 //
 //   node --env-file=../SEO-WOOD/.env scripts/aanvragen-ophalen.mjs            (droogloop)
+//   node --env-file=../SEO-WOOD/.env scripts/aanvragen-ophalen.mjs --toon     (droogloop met de volledige tekst)
 //   node --env-file=../SEO-WOOD/.env scripts/aanvragen-ophalen.mjs --confirm  (echt aanmaken)
 //
 // Nodig in SEO-WOOD/.env:
@@ -16,6 +17,7 @@
 // de aanvraag er nog steeds — niets valt tussen de plooien, zoals bij het oude formulier.
 
 const ECHT = process.argv.includes('--confirm');
+const TOON = process.argv.includes('--toon');
 
 const WORKER = process.env.EPEUROPE_WORKER;
 const SLEUTEL = process.env.EPEUROPE_BEHEER_SLEUTEL;
@@ -60,6 +62,19 @@ const NODIGNAAM = {
   bezoek: 'een bezoek aan de toonzaal',
 };
 
+const DIENSTNAAM = {
+  reel: 'een reel',
+  week: 'elke week een reel of post',
+  wereld: 'een 3D-wereld',
+  web: 'een website of webwinkel',
+  meubel: 'houten meubelen',
+  anders: 'iets anders',
+};
+// Ook herkenbaar als de Worker nog de oude versie draait: die bewaart enkel 'producten'.
+const isDienst = (a) => a.type === 'dienst' || /^Dienst(:|$)/.test(a.producten || '');
+const dienstTekst = (a) =>
+  (a.diensten || []).map((d) => DIENSTNAAM[d] || d).join(', ') || (a.producten || '').replace(/^Dienst:?\s*/, '') || 'niet aangegeven';
+
 async function haalAanvragen() {
   const r = await fetch(`${WORKER}/api/aanvragen?status=nieuw`, {
     headers: { 'x-beheer-sleutel': SLEUTEL },
@@ -69,7 +84,29 @@ async function haalAanvragen() {
   return d.aanvragen || [];
 }
 
+function dienstTicket(a) {
+  const bedrijf = a.bedrijf || (a.organisatie !== a.naam ? a.organisatie : '');
+  return [
+    `Vraag over een dienst via e-productseurope.com — ${a.nummer}`,
+    '',
+    `Gaat over:    ${dienstTekst(a)}`,
+    '',
+    'Vraag of idee van de klant:',
+    a.bericht || '(geen bericht)',
+    '',
+    `Contact:      ${a.naam}`,
+    `E-mail:       ${a.email}`,
+    `Bedrijf/site: ${bedrijf || '(niet opgegeven)'}`,
+    `Land:         ${a.land && a.land !== 'XX' ? a.land : '(niet opgegeven)'}`,
+    `Taal:         ${a.taal}`,
+    '',
+    'Op de site staat: antwoord binnen 24 uur, ook in het weekend. Foto’s stuurt de klant als antwoord op onze mail.',
+    `Ontvangen: ${a.ontvangen}`,
+  ].join('\n');
+}
+
 function ticketTekst(a) {
+  if (isDienst(a)) return dienstTicket(a);
   const r = [];
   r.push(`Zakelijke aanvraag via e-productseurope.com — ${a.nummer}`);
   r.push('');
@@ -102,10 +139,14 @@ async function maakTicket(a) {
   const auth = Buffer.from(`${ZD.email}/token:${ZD.token}`).toString('base64');
   const ticket = {
     ticket: {
-      subject: `Zakelijke aanvraag ${a.organisatie} — ${a.nummer}`,
+      subject: isDienst(a) ? `Dienst: ${dienstTekst(a)} — ${a.organisatie}` : `Zakelijke aanvraag ${a.organisatie} — ${a.nummer}`,
       comment: { body: ticketTekst(a), public: false },
       requester: { name: a.naam, email: a.email },
-      tags: ['epeurope-aanvraag', `epeurope-${a.firma}`, a.soort ? `epeurope-${a.soort}` : null].filter(Boolean),
+      tags: [
+        'epeurope-aanvraag',
+        ...(isDienst(a) ? ['epeurope-dienst', ...(a.diensten || []).map((d) => `epeurope-dienst-${d}`)] : [`epeurope-${a.firma}`]),
+        a.soort ? `epeurope-${a.soort}` : null,
+      ].filter(Boolean),
       external_id: a.nummer,
       priority: 'normal',
     },
@@ -139,6 +180,7 @@ console.log(`${aanvragen.length} nieuwe aanvraag(en)${ECHT ? '' : ' — DROOGLOO
 
 for (const a of aanvragen) {
   console.log(`${a.nummer}  ${a.firmanaam}  ${a.land}  ${a.organisatie} — ${a.producten}`);
+  if (TOON) console.log(`\n${ticketTekst(a)}\n`);
   if (!ECHT) continue;
   try {
     const id = await maakTicket(a);
