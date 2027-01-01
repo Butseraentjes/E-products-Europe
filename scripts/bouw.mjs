@@ -1024,7 +1024,7 @@ function taalkiezer() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>E-Products Europe</title>
-  <meta name="description" content="${esc(t('home.meta', 'en', { n: N, prijs: lees('data/diensten.json').reel.prijs }))}">
+  <meta name="description" content="${esc(t('home.meta', 'en', { n: N, ...lees('data/diensten.json').reel }))}">
   <link rel="canonical" href="${SITE}/en/">
 ${hreflang}
   <link rel="alternate" hreflang="x-default" href="${SITE}/en/">

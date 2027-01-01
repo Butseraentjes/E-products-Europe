@@ -486,9 +486,11 @@ video[data-loop].speelt { opacity: 1; }
   background: none; border: 0; padding: 15px 4px; cursor: pointer; color: var(--inkt); font: 400 16px/1.45 var(--sans);
 }
 .keuze__naam { font-stretch: 112%; font-weight: 750; font-size: clamp(20px, 1.75vw, 24px); letter-spacing: -.02em; line-height: 1.2; }
-.keuze__prijs { font-weight: 650; font-size: 16px; color: var(--zacht); white-space: nowrap; }
+.keuze__prijs { font-weight: 650; font-size: 16px; color: var(--zacht); white-space: nowrap; text-align: right; }
 .keuze__prijs--vast { font-stretch: 118%; font-weight: 800; font-size: clamp(20px, 1.75vw, 24px); letter-spacing: -.02em; color: var(--inkt); }
 .keuze__kort { grid-column: 1 / -1; color: var(--zacht); }
+.keuze__kort--half { grid-column: 1; }
+.keuze__bij { text-align: right; font-weight: 650; color: var(--zacht); white-space: nowrap; }
 .keuze__knop:hover .keuze__naam { color: var(--groen); }
 .keuze__knop[aria-expanded="true"] .keuze__naam { background: linear-gradient(transparent 62%, var(--amber) 62%, var(--amber) 92%, transparent 92%); justify-self: start; }
 .keuze__knop[aria-expanded="true"] .keuze__kort { color: var(--tekst2); }
@@ -507,6 +509,11 @@ video[data-loop].speelt { opacity: 1; }
 .prijsgroot__getal { font-stretch: 118%; font-weight: 820; font-size: clamp(64px, 7.4vw, 112px); line-height: .9; letter-spacing: -.05em; white-space: nowrap; }
 .prijsgroot__getal--woord { font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -.035em; white-space: normal; }
 .prijsgroot__bij { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.prijsgroot__bij strong { font-weight: 800; white-space: nowrap; }
+.prijsgroot__bij small { font-size: 14px; }
+.prijsgroot--week { align-items: flex-end; }
+.prijsgroot--week .prijsgroot__getal { font-size: clamp(56px, 6vw, 92px); }
+.prijsgroot--week .prijsgroot__getal small { display: block; font-stretch: 100%; font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.35; margin-bottom: 4px; }
 .filmband .prijsgroot__getal { color: var(--amber); }
 
 .filmrij { list-style: none; display: flex; gap: 18px; margin: 48px 0 0; padding: 4px max(24px, calc((100vw - 1320px) / 2 + 24px)) 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: max(24px, calc((100vw - 1320px) / 2 + 24px)); scrollbar-width: none; }
@@ -815,7 +822,8 @@ video[data-loop].speelt { opacity: 1; }
   .vraagband .aanvraag { padding: 20px 18px; border-radius: 24px; }
   .prijsgroot__getal { font-size: 68px; }
   .prijsgroot__getal--woord { font-size: 34px; }
-  .aanbodkaart .prijsgroot { min-height: 0; }
+  .aanbodkaart .prijsgroot { min-height: 0; flex-wrap: wrap; gap: 6px 12px; }
+  .aanbodkaart .prijsgroot__getal { font-size: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

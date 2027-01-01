@@ -40,6 +40,8 @@ export const TD = {
   'prijs.maat': v('prijs op maat', 'prix sur mesure', 'Preis auf Anfrage', 'custom quote'),
   'prijs.excl': v('excl. btw', 'hors TVA', 'zzgl. MwSt.', 'excl. VAT'),
   'prijs.perreel': v('per reel', 'par reel', 'pro Reel', 'per reel'),
+  'prijs.eerste': v('eerste reel', 'premier reel', 'erstes Reel', 'first reel'),
+  'prijs.daarna': v('daarna € {prijs}', 'ensuite {prijs} €', 'danach {prijs} €', 'then €{prijs}'),
   'prijs.permaand': v('per maand', 'par mois', 'pro Monat', 'per month'),
   'prijs.vanaf': v('vanaf', 'dès', 'ab', 'from'),
 
@@ -50,12 +52,7 @@ export const TD = {
     'Reels und 3D-Welten für Ihr Geschäft | E-Products Europe',
     'Reels and 3D worlds for your business | E-Products Europe'
   ),
-  'home.meta': v(
-    'Een reel van uw zaak voor € {prijs}, elke week een film op uw sociale media, of een 3D-wereld waar uw klant doorheen wandelt. Gemaakt door een groep die zelf {n} webwinkels heeft, in BE, NL, DE en FR.',
-    'Un reel de votre entreprise pour {prijs} €, un film chaque semaine sur vos réseaux, ou un monde 3D où vos clients se promènent. Par un groupe qui gère lui-même {n} boutiques en ligne (BE, NL, DE, FR).',
-    'Ein Reel Ihres Geschäfts für {prijs} €, jede Woche ein Film auf Ihren Kanälen oder eine 3D-Welt zum Durchgehen. Von einer Gruppe mit {n} eigenen Online-Shops in BE, NL, DE und FR.',
-    'A reel of your business for €{prijs}, a film on your social media every week, or a 3D world your customers can walk through. Made by a group that runs {n} web shops of its own in BE, NL, DE and FR.'
-  ),
+  'home.meta': v('Uw eerste reel voor € {eerste}, daarna € {prijs}. Of elke week een film op uw sociale media, of een 3D-wereld waar uw klant doorheen wandelt. Door een groep die zelf {n} webwinkels heeft, in BE, NL, DE en FR.', 'Votre premier reel pour {eerste} €, ensuite {prijs} €. Ou un film chaque semaine sur vos réseaux, ou un monde 3D où vos clients se promènent. Par un groupe qui gère lui-même {n} boutiques en ligne (BE, NL, DE, FR).', 'Ihr erstes Reel für {eerste} €, danach {prijs} €. Oder jede Woche ein Film auf Ihren Kanälen, oder eine 3D-Welt zum Durchgehen. Von einer Gruppe mit {n} eigenen Online-Shops in BE, NL, DE und FR.', 'Your first reel for €{eerste}, then €{prijs}. Or a film on your social media every week, or a 3D world your customers can walk through. By a group that runs {n} web shops of its own in BE, NL, DE and FR.'),
   'home.kop1': v('Uw zaak', 'Votre entreprise', 'Ihr Geschäft', 'Your business'),
   'home.kop2': v('in beeld.', 'en images.', 'groß im Bild.', 'on screen.'),
   'home.lood': v(
@@ -122,18 +119,8 @@ export const TD = {
   'werk.bijschrift': v('Dezelfde tafel, in een film door de vier seizoenen.', 'La même table, dans un film à travers les quatre saisons.', 'Derselbe Tisch, in einem Film durch die vier Jahreszeiten.', 'The same table, in a film through the four seasons.'),
 
   // ─── reels ───────────────────────────────────────────────────────────────
-  'reels.titel': v(
-    'Reel laten maken voor uw bedrijf: € {prijs} | E-Products Europe',
-    'Faire créer un reel pour votre entreprise : {prijs} € | E-Products Europe',
-    'Reel erstellen lassen für Ihr Unternehmen: {prijs} € | E-Products Europe',
-    'Reels made for your business: €{prijs} | E-Products Europe'
-  ),
-  'reels.meta': v(
-    'Laat een reel maken voor Instagram, Facebook of TikTok met uw eigen product, zaak of gezicht. € {prijs} per film, excl. btw. Of elke week een reel die wij voor u posten.',
-    'Faites créer un reel pour Instagram, Facebook ou TikTok avec votre produit, votre commerce ou votre visage. {prijs} € par film, hors TVA. Ou un reel chaque semaine, publié par nos soins.',
-    'Lassen Sie ein Reel für Instagram, Facebook oder TikTok erstellen, mit Ihrem Produkt, Geschäft oder Gesicht. {prijs} € pro Film, zzgl. MwSt. Oder jede Woche ein Reel, das wir für Sie posten.',
-    'Have a reel made for Instagram, Facebook or TikTok with your own product, business or face. €{prijs} per film, excl. VAT. Or a reel every week, posted for you.'
-  ),
+  'reels.titel': v('Reel laten maken voor uw bedrijf | E-Products Europe', 'Faire créer un reel pour votre entreprise | E-Products Europe', 'Reel erstellen lassen für Ihr Unternehmen | E-Products Europe', 'Reels made for your business | E-Products Europe'),
+  'reels.meta': v('Laat een reel maken voor Instagram, Facebook of TikTok met uw eigen product, zaak of gezicht. Eerste reel € {eerste}, daarna € {prijs}, excl. btw. Of elke week een reel, vanaf € {weekprijs} per maand.', 'Faites créer un reel pour Instagram, Facebook ou TikTok avec votre produit, votre commerce ou votre visage. Premier reel {eerste} €, ensuite {prijs} €, hors TVA. Ou un reel par semaine, dès {weekprijs} € par mois.', 'Lassen Sie ein Reel für Instagram, Facebook oder TikTok erstellen, mit Ihrem Produkt, Geschäft oder Gesicht. Erstes Reel {eerste} €, danach {prijs} €, zzgl. MwSt. Oder jede Woche ein Reel, ab {weekprijs} € pro Monat.', 'Have a reel made for Instagram, Facebook or TikTok with your own product, business or face. First reel €{eerste}, then €{prijs}, excl. VAT. Or a reel every week, from €{weekprijs} per month.'),
   'reels.kop1': v('Een reel van uw zaak.', 'Un reel de votre entreprise.', 'Ein Reel von Ihrem Geschäft.', 'A reel of your business.'),
   'reels.lood': v(
     'Met uw product, uw zaak of uw eigen gezicht in de hoofdrol. U hoeft niet te filmen en niet te acteren: wij maken de film op basis van uw foto’s en uw idee.',
@@ -156,15 +143,16 @@ export const TD = {
   'aanbod.reel.tekst': v('Om te proberen, of voor een actie, een opening of een feestdag.', 'Pour essayer, ou pour une promotion, une ouverture ou une fête.', 'Zum Ausprobieren oder für eine Aktion, eine Eröffnung oder einen Feiertag.', 'To try it out, or for an offer, an opening or a holiday.'),
   'aanbod.week.tekst': v('Voor wie gezien wil blijven, maar er zelf geen tijd voor heeft.', 'Pour rester visible sans y passer son temps.', 'Für alle, die sichtbar bleiben wollen, aber selbst keine Zeit dafür haben.', 'For those who want to stay visible but have no time for it themselves.'),
   'aanbod.reel.1': v('Film van {van} tot {tot} seconden, staand beeld, met geluid', 'Film de {van} à {tot} secondes, vertical, avec son', 'Film von {van} bis {tot} Sekunden, Hochformat, mit Ton', 'Film of {van} to {tot} seconds, upright, with sound'),
-  'aanbod.reel.2': v('Tot {modellen} modellen van uw producten of mensen inbegrepen', 'Jusqu’à {modellen} modèles de vos produits ou personnes inclus', 'Bis zu {modellen} Modelle Ihrer Produkte oder Personen inklusive', 'Up to {modellen} models of your products or people included'),
+  'aanbod.reel.2': v('Bij uw eerste reel: tot {modellen} modellen van uw producten of mensen', 'Avec votre premier reel : jusqu’à {modellen} modèles de vos produits ou personnes', 'Beim ersten Reel: bis zu {modellen} Modelle Ihrer Produkte oder Personen', 'With your first reel: up to {modellen} models of your products or people'),
   'aanbod.reel.3': v('U keurt het idee goed voor we beginnen', 'Vous validez l’idée avant que nous commencions', 'Sie geben die Idee frei, bevor wir anfangen', 'You approve the idea before we start'),
-  'aanbod.reel.4': v('Eén ronde bijsturen inbegrepen', 'Une série de retouches incluse', 'Eine Korrekturrunde inklusive', 'One round of changes included'),
+  'aanbod.reel.4': v('Eén ronde bijsturen inbegrepen, een extra ronde € {rondeprijs}', 'Une série de retouches incluse, une série en plus {rondeprijs} €', 'Eine Korrekturrunde inklusive, jede weitere {rondeprijs} €', 'One round of changes included, an extra round €{rondeprijs}'),
   'aanbod.reel.5': v('Mp4-bestand van {breed} × {hoog} pixels', 'Fichier mp4 de {breed} × {hoog} pixels', 'Mp4-Datei mit {breed} × {hoog} Pixeln', 'Mp4 file of {breed} × {hoog} pixels'),
-  'aanbod.week.1': v('Elke week een nieuwe film, met de modellen die we al hebben', 'Un nouveau film chaque semaine, avec les modèles déjà créés', 'Jede Woche ein neuer Film, mit den vorhandenen Modellen', 'A new film every week, using the models we already have'),
-  'aanbod.week.2': v('Wij zetten hem op uw Instagram, Facebook of andere kanalen', 'Nous le publions sur votre Instagram, Facebook ou autres comptes', 'Wir posten ihn auf Ihrem Instagram, Facebook oder anderen Kanälen', 'We post it on your Instagram, Facebook or other channels'),
+  'aanbod.reel.6': v('Elke volgende reel € {prijs}, met die modellen', 'Chaque reel suivant {prijs} €, avec ces modèles', 'Jedes weitere Reel {prijs} €, mit diesen Modellen', 'Every next reel €{prijs}, using those models'),
+  'aanbod.week.1': v('{weekreels} nieuwe reels per maand, met uw eigen modellen', '{weekreels} nouveaux reels par mois, avec vos propres modèles', '{weekreels} neue Reels pro Monat, mit Ihren eigenen Modellen', '{weekreels} new reels a month, using your own models'),
+  'aanbod.week.2': v('Posten inbegrepen: op uw Instagram, Facebook of andere kanalen', 'Publication incluse : sur votre Instagram, Facebook ou autres comptes', 'Posten inklusive: auf Ihrem Instagram, Facebook oder anderen Kanälen', 'Posting included: on your Instagram, Facebook or other channels'),
   'aanbod.week.3': v('U ziet elke film vooraf, er gaat niets online zonder uw ja', 'Vous voyez chaque film à l’avance, rien n’est publié sans votre accord', 'Sie sehen jeden Film vorab, nichts geht ohne Ihr Ja online', 'You see every film first, nothing goes live without your yes'),
   'aanbod.week.4': v('Uw kanalen blijven van u', 'Vos comptes restent les vôtres', 'Ihre Kanäle bleiben Ihre', 'Your channels stay yours'),
-  'aanbod.week.5': v('Zeg hoeveel films u wilt, wij maken één prijs', 'Dites-nous combien de films vous voulez, nous faisons un seul prix', 'Sagen Sie uns, wie viele Filme Sie möchten, wir machen einen Preis', 'Tell us how many films you want, we make one price'),
+  'aanbod.week.5': v('Voor minstens {weekmaanden} maanden, daarna maandelijks op te zeggen', 'Pour {weekmaanden} mois minimum, ensuite résiliable chaque mois', 'Mindestens {weekmaanden} Monate, danach monatlich kündbar', 'For at least {weekmaanden} months, after that you can stop any month'),
   'aanbod.week.knop': v('Vraag uw prijs', 'Demander un prix', 'Preis anfragen', 'Ask for a price'),
 
   'bij.kop': v('En als er iets niet klopt?', 'Et si quelque chose ne va pas ?', 'Und wenn etwas nicht stimmt?', 'And if something is not right?'),
@@ -173,13 +161,15 @@ export const TD = {
   'bij.1.wat': v('Herstellen we altijd gratis', 'Toujours corrigée gratuitement', 'Beheben wir immer kostenlos', 'Always fixed free of charge'),
   'bij.2.kop': v('Toch liever iets anders', 'Un détail à changer', 'Doch lieber etwas anders', 'You would like a change'),
   'bij.2.tekst': v('Andere muziek, een andere slotzin, een scène die korter mag. U verzamelt alles in één bericht, binnen {dagen} dagen.', 'Une autre musique, une autre phrase de fin, une scène plus courte. Vous rassemblez tout dans un seul message, sous {dagen} jours.', 'Andere Musik, ein anderer Schlusssatz, eine kürzere Szene. Sie sammeln alles in einer Nachricht, innerhalb von {dagen} Tagen.', 'Different music, another closing line, a shorter scene. You put everything in one message, within {dagen} days.'),
-  'bij.2.wat': v('Eén ronde inbegrepen', 'Une série incluse', 'Eine Runde inklusive', 'One round included'),
+  'bij.2.wat': v('Eén ronde inbegrepen, een extra ronde € {rondeprijs}', 'Une série incluse, une série en plus {rondeprijs} €', 'Eine Runde inklusive, jede weitere {rondeprijs} €', 'One round included, an extra round €{rondeprijs}'),
   'bij.3.kop': v('Een heel ander idee', 'Une tout autre idée', 'Eine ganz andere Idee', 'A whole new idea'),
   'bij.3.tekst': v('Een nieuw verhaal, een andere plek of andere mensen. De modellen die we al maakten, gebruiken we gewoon opnieuw.', 'Une nouvelle histoire, un autre lieu ou d’autres personnes. Nous réutilisons simplement les modèles déjà créés.', 'Eine neue Geschichte, ein anderer Ort oder andere Menschen. Die vorhandenen Modelle verwenden wir einfach wieder.', 'A new story, another place or other people. We simply reuse the models we already made.'),
   'bij.3.wat': v('Een nieuwe reel, € {prijs}', 'Un nouveau reel, {prijs} €', 'Ein neues Reel, {prijs} €', 'A new reel, €{prijs}'),
   'bij.voet': v('Alles staat rustig uitgeschreven in de', 'Tout est expliqué en détail dans les', 'Alles steht ausführlich in den', 'It is all set out in the'),
 
   'faq.kop': v('Goed om te weten', 'Bon à savoir', 'Gut zu wissen', 'Good to know'),
+  'faq.0.v': v('Waarom kost de eerste reel meer?', 'Pourquoi le premier reel coûte-t-il plus cher ?', 'Warum kostet das erste Reel mehr?', 'Why does the first reel cost more?'),
+  'faq.0.a': v('Omdat we dan eerst uw modellen maken: de computer leert hoe uw product of gezicht eruitziet. Dat is het meeste werk en we doen het één keer. Elke volgende reel kost € {prijs}.', 'Parce que nous créons d’abord vos modèles : l’ordinateur apprend à quoi ressemble votre produit ou votre visage. C’est le plus gros du travail et nous ne le faisons qu’une fois. Chaque reel suivant coûte {prijs} €.', 'Weil wir dann zuerst Ihre Modelle erstellen: Der Computer lernt, wie Ihr Produkt oder Ihr Gesicht aussieht. Das ist die meiste Arbeit, und wir machen sie nur einmal. Jedes weitere Reel kostet {prijs} €.', 'Because we create your models first: the computer learns what your product or face looks like. That is most of the work, and we only do it once. Every reel after that costs €{prijs}.'),
   'faq.1.v': v('Is dat echt gefilmd?', 'Est-ce vraiment filmé ?', 'Ist das echt gefilmt?', 'Is this really filmed?'),
   'faq.1.a': v('Nee. We maken de films met AI, op basis van echte foto’s van echte mensen en producten. Bij het posten hoort daarom het AI-label van Instagram, Facebook of TikTok. Wij zeggen u waar u dat aanzet.', 'Non. Nous créons les films avec l’IA, à partir de vraies photos de vraies personnes et de vrais produits. C’est pourquoi il faut activer le label IA d’Instagram, Facebook ou TikTok lors de la publication. Nous vous montrons où.', 'Nein. Wir machen die Filme mit KI, auf Basis echter Fotos von echten Menschen und Produkten. Beim Posten gehört deshalb das KI-Label von Instagram, Facebook oder TikTok dazu. Wir zeigen Ihnen, wo Sie es einschalten.', 'No. We make the films with AI, based on real photos of real people and products. So when you post, you switch on the AI label in Instagram, Facebook or TikTok. We show you where.'),
   'faq.2.v': v('Mag mijn personeel of mijn klant erin?', 'Mon personnel ou un client peut-il y figurer ?', 'Dürfen meine Mitarbeiter oder Kunden vorkommen?', 'Can my staff or a customer be in it?'),

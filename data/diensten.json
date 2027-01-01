@@ -2,8 +2,10 @@
   "_uitleg": "De diensten van het servicecenter: wat ze kosten en wat erin zit. De teksten staan in src/teksten-diensten.mjs, de voorwaarden in src/voorwaarden.mjs. Wijzigt hier een cijfer, dan verandert het overal op de site.",
   "volgorde": ["reel", "week", "wereld", "web"],
   "reel": {
+    "eerste": 175,
     "prijs": 100,
-    "_prijs": "Peter, 1 jan 2027: 100 euro per reel. Wij vermelden 'excl. btw' omdat de dienst voor bedrijven is.",
+    "rondeprijs": 35,
+    "_prijs": "Peter, 1 jan 2027: eerste reel 175 euro (modellen inbegrepen), elke volgende 100 euro, extra ronde bijsturen 35 euro. Wij vermelden 'excl. btw' omdat de dienst voor bedrijven is.",
     "breed": 720,
     "hoog": 1280,
     "van": 10,
@@ -12,6 +14,12 @@
     "rondes": 1,
     "dagen": 7,
     "_afspraken": "modellen, rondes en dagen: voorstel van 1 jan 2027, zie PLAN-SERVICECENTER.md punt 6"
+  },
+  "week": {
+    "weekprijs": 595,
+    "weekreels": 4,
+    "weekmaanden": 3,
+    "_week": "Peter, 1 jan 2027: vanaf 595 euro per maand voor 4 reels, posten inbegrepen, minstens 3 maanden. Excl. btw."
   },
   "wereld": {
     "stad_vanaf": 19,

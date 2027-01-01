@@ -15,8 +15,8 @@ het **bewijs**, niet meer het onderwerp. Een bureau toont klanten; wij tonen eer
 
 | Dienst | Voor wie | Prijs op de site | Volgende stap voor de klant |
 |---|---|---|---|
-| **Een reel** | elke zaak met een product, een gezicht of een idee | **€ 100 per reel**, excl. btw (Peter, 1 jan 2027) | idee doorsturen |
-| **Elke week een reel, door ons gepost** | wie er zelf geen tijd voor heeft | prijs op maat (Peter, 1 jan 2027) | aantal en kanalen doorgeven |
+| **Een reel** | elke zaak met een product, een gezicht of een idee | **eerste reel € 175** (modellen inbegrepen), **daarna € 100**, excl. btw (Peter, 1 jan 2027) | idee doorsturen |
+| **Elke week een reel, door ons gepost** | wie er zelf geen tijd voor heeft | **vanaf € 595 per maand**: 4 reels, posten inbegrepen, minstens 3 maanden (Peter, 1 jan 2027) | aantal en kanalen doorgeven |
 | **Een ruimte in de 3D-stad** (we-kopen.be) | winkels die er snel bij willen zijn | vanaf-prijs van we-kopen.be | naar we-kopen.be of vraag stellen |
 | **Een eigen 3D-wereld** | merken, toonzalen, makers | prijs op maat | plannen of foto's doorsturen |
 | **Een website of webwinkel** | wie nog niets heeft | prijs op maat | vraag stellen |
@@ -67,7 +67,7 @@ facturen, rechten en afspraken. De meubeloffertes blijven per land bij de juiste
 1. Een reel is een staand mp4-bestand (9:16), 720 × 1280 pixels, 10 tot 20 seconden, met geluid. Groter kan op aanvraag.
 2. De klant keurt eerst het **idee** goed, dan pas maken we de film.
 3. **Fouten van ons** (verkeerd logo, schrijffout, product klopt niet) herstellen we altijd gratis.
-4. Daarnaast is er **één ronde bijsturing** inbegrepen, te vragen binnen 7 dagen. Een ander idee is een nieuwe reel.
+4. Daarnaast is er **één ronde bijsturing** inbegrepen, te vragen binnen 7 dagen. Een extra ronde kost € 35. Een ander idee is een nieuwe reel.
 5. De klant heeft toestemming van de mensen op de foto's. Van kinderen: van de ouders.
 6. Beelden van de klant gebruiken we alleen voor de klant.
 7. Reels worden met AI gemaakt. Dat label blijft staan bij het posten (Europese AI-regels sinds 2 augustus 2026).

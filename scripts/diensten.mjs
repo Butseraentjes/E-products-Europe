@@ -24,8 +24,10 @@ export function maakDiensten(h) {
     if (!existsSync(join(bronmap(r), r.id + s))) throw new Error(`Filmbestand ontbreekt: ${r.id}${s}`);
 
   const prijs = (n, taal) => (taal === 'nl' ? `€ ${n}` : taal === 'en' ? `€${n}` : `${n} €`);
-  const VARS = { ...D.reel, jaar: F.actief_sinds, n: N, uur: UUR };
-  const tt = (k, taal, extra) => esc(t(k, taal, { ...VARS, ...extra }));
+  const VARS = { ...D.reel, ...D.week, jaar: F.actief_sinds, n: N, uur: UUR };
+  // een bedrag breekt nooit af tussen het getal en het euroteken
+  const vast = (s) => s.replace(/€ (?=\d)/g, '€&nbsp;').replace(/(\d) €/g, '$1&nbsp;€');
+  const tt = (k, taal, extra) => vast(esc(t(k, taal, { ...VARS, ...extra })));
   const naarVraag = (taal, dienst) => `${url(taal, 'contact')}${dienst ? `?dienst=${dienst}` : ''}`;
   const pijlknop = (href, tekst, soort = 'inkt', extern = false) =>
     `<a class="knop knop--${soort}" href="${href}"${extern ? ' rel="noopener"' : ''}>${esc(tekst)} ${ICOON.pijl}</a>`;
@@ -141,18 +143,21 @@ export function maakDiensten(h) {
   </section>
 `;
 
-  const prijsgroot = (taal) => `<p class="prijsgroot"><span class="prijsgroot__getal">${prijs(D.reel.prijs, taal)}</span><span class="prijsgroot__bij">${tt('prijs.perreel', taal)}<br>${tt('prijs.excl', taal)}</span></p>`;
+  const prijsgroot = (taal) => `<p class="prijsgroot"><span class="prijsgroot__getal">${prijs(D.reel.eerste, taal)}</span><span class="prijsgroot__bij">${tt('prijs.eerste', taal)}<br><strong>${tt('prijs.daarna', taal)}</strong><br><small>${tt('prijs.excl', taal)}</small></span></p>`;
+  const prijsweek = (taal) => `<p class="prijsgroot prijsgroot--week"><span class="prijsgroot__getal"><small>${tt('prijs.vanaf', taal)}</small>${prijs(D.week.weekprijs, taal)}</span><span class="prijsgroot__bij">${tt('prijs.permaand', taal)}<br><small>${tt('prijs.excl', taal)}</small></span></p>`;
 
   // ── startpagina ─────────────────────────────────────────────────────────
   function startPagina(taal) {
-    const PRIJS = { reel: prijs(D.reel.prijs, taal), week: t('prijs.maat', taal), wereld: t('prijs.maat', taal), web: t('prijs.maat', taal) };
+    const PRIJS = { reel: prijs(D.reel.eerste, taal), week: `${t('prijs.vanaf', taal)} ${prijs(D.week.weekprijs, taal)}`, wereld: t('prijs.maat', taal), web: t('prijs.maat', taal) };
+    const BIJ = { reel: t('prijs.daarna', taal, VARS), week: t('prijs.permaand', taal) };
     const MEER = { reel: url(taal, 'reels'), week: `${url(taal, 'reels')}#aanbod`, wereld: url(taal, 'wereld'), web: url(taal, 'winkels') };
     const keuzes = D.volgorde.map(
       (d, i) => `<li class="keuze">
           <button type="button" class="keuze__knop" data-keuze="${d}" aria-expanded="${i === 0}" aria-controls="podium-${d}">
             <span class="keuze__naam">${tt(`dienst.${d}`, taal)}</span>
-            <span class="keuze__prijs${d === 'reel' ? ' keuze__prijs--vast' : ''}">${esc(PRIJS[d])}</span>
-            <span class="keuze__kort">${tt(`dienst.${d}.kort`, taal)}</span>
+            <span class="keuze__prijs${BIJ[d] ? ' keuze__prijs--vast' : ''}">${esc(PRIJS[d])}</span>
+            <span class="keuze__kort${BIJ[d] ? ' keuze__kort--half' : ''}">${tt(`dienst.${d}.kort`, taal)}</span>${BIJ[d] ? `
+            <span class="keuze__bij">${esc(BIJ[d])}</span>` : ''}
           </button>
           <p class="keuze__acties"><a class="knop knop--groen knop--klein" href="${naarVraag(taal, d)}">${tt('home.vraagaan', taal)}</a> <a class="keuze__meer" href="${MEER[d]}">${tt('home.meer', taal)}</a></p>
         </li>`
@@ -280,7 +285,7 @@ ${vraagBlok(taal, { rechts: mailregel(taal) })}${script(taal, true)}`;
 
   // ── reels ───────────────────────────────────────────────────────────────
   const lijst = (sleutels, taal, kleur) => sleutels.map((k) => `<li>${ICOON.vink(kleur)}<span>${tt(k, taal)}</span></li>`).join('\n            ');
-  const faq = (taal) => [1, 2, 3, 4, 5].map((n) => `<details class="faq__vraag"><summary>${tt(`faq.${n}.v`, taal)}</summary><p>${tt(`faq.${n}.a`, taal)}</p></details>`).join('\n      ');
+  const faq = (taal) => [0, 1, 2, 3, 4, 5].map((n) => `<details class="faq__vraag"><summary>${tt(`faq.${n}.v`, taal)}</summary><p>${tt(`faq.${n}.a`, taal)}</p></details>`).join('\n      ');
 
   function reelsPagina(taal) {
     const inhoud = `  <section class="dienstkop">
@@ -327,13 +332,13 @@ ${werkBlok(taal)}
         ${prijsgroot(taal)}
         <p>${tt('aanbod.reel.tekst', taal)}</p>
         <ul class="vinklijst">
-            ${lijst([1, 2, 3, 4, 5].map((n) => `aanbod.reel.${n}`), taal, '#2E6B3E')}
+            ${lijst([1, 2, 6, 3, 4, 5].map((n) => `aanbod.reel.${n}`), taal, '#2E6B3E')}
         </ul>
         ${pijlknop('#vraag', t('reels.knop', taal), 'groen')}
       </article>
       <article class="aanbodkaart aanbodkaart--bos op">
         <h3>${tt('dienst.week', taal)}</h3>
-        <p class="prijsgroot"><span class="prijsgroot__getal prijsgroot__getal--woord">${tt('prijs.maat', taal)}</span></p>
+        ${prijsweek(taal)}
         <p>${tt('aanbod.week.tekst', taal)}</p>
         <ul class="vinklijst">
             ${lijst([1, 2, 3, 4, 5].map((n) => `aanbod.week.${n}`), taal, '#F0A43A')}
@@ -360,7 +365,7 @@ ${werkBlok(taal)}
 
 ${vraagBlok(taal, { dienst: 'reel', titel: 'vraag.kop.reel', rechts: mailregel(taal) })}${script(taal, true)}`;
     const ld = [
-      dienstLd(taal, 'reels', t('dienst.reel', taal), t('reels.meta', taal, VARS), D.reel.prijs),
+      dienstLd(taal, 'reels', t('dienst.reel', taal), t('reels.meta', taal, VARS), [[t('prijs.eerste', taal), D.reel.eerste], [t('dienst.reel', taal), D.reel.prijs]]),
       ...REELS.map((r) => ({
         '@context': 'https://schema.org', '@type': 'VideoObject', name: r.titel[taal], description: r.wat[taal],
         thumbnailUrl: `${SITE}/reels/${r.id}.webp`, contentUrl: `${SITE}/reels/${r.id}.mp4`, uploadDate: R.online, duration: `PT${r.sec}S`,
@@ -373,11 +378,11 @@ ${vraagBlok(taal, { dienst: 'reel', titel: 'vraag.kop.reel', rechts: mailregel(t
   }
 
   const ldBlok = (x) => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>\n`;
-  const dienstLd = (taal, paginaId, naam, wat, bedrag) => ({
+  const dienstLd = (taal, paginaId, naam, wat, bedragen) => ({
     '@context': 'https://schema.org', '@type': 'Service', name: naam, description: wat, url: `${SITE}${url(taal, paginaId)}`,
     areaServed: ['BE', 'NL', 'DE', 'FR'].map((c) => ({ '@type': 'Country', name: land(c, 'en') })),
     provider: { '@type': 'Organization', name: firma('bv').naam, vatID: firma('bv').btw, url: SITE, email: MAIL },
-    ...(bedrag ? { offers: { '@type': 'Offer', priceSpecification: { '@type': 'UnitPriceSpecification', price: bedrag, priceCurrency: 'EUR', valueAddedTaxIncluded: false } } } : {}),
+    ...(bedragen ? { offers: bedragen.map(([name, price]) => ({ '@type': 'Offer', name, priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', valueAddedTaxIncluded: false } })) } : {}),
   });
 
   // ── 3D-werelden ─────────────────────────────────────────────────────────
@@ -473,13 +478,13 @@ ${vraagBlok(taal, { dienst: 'wereld', titel: 'vraag.kop.wereld', vb: 'vraag.beri
 
   // ── voorwaarden en privacy ──────────────────────────────────────────────
   const vul = (s) => esc(s)
-    .replace(/\{prijs\}/g, '§P§')
+    .replace(/\{(prijs|eerste|rondeprijs|weekprijs)\}/g, '§$1§')
     .replace(/\{(\w+)\}/g, (_, k) => (VARS[k] !== undefined ? String(VARS[k]) : `{${k}}`))
     .replace(/support@e-woodproducts\.com/g, `<a href="mailto:${MAIL}">${MAIL}</a>`);
 
   function tekstPagina(taal, paginaId, sleutel, bron) {
     const T = bron[taal];
-    const alinea = (a, tl) => (Array.isArray(a) ? `<ul>${a.map((x) => `<li>${vul(x)}</li>`).join('')}</ul>` : `<p>${vul(a)}</p>`).replaceAll('§P§', prijs(D.reel.prijs, tl));
+    const alinea = (a, tl) => (Array.isArray(a) ? `<ul>${a.map((x) => `<li>${vul(x)}</li>`).join('')}</ul>` : `<p>${vul(a)}</p>`).replace(/§(\w+)§/g, (_, k) => prijs(VARS[k], tl).replace(' ', '&nbsp;'));
     const inhoud = `  <section class="paginakop">
     <div class="paginakop__tekst">
       <h1 class="kop-xl">${tt(`${sleutel}.kop`, taal)}</h1>
