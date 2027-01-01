@@ -1,5 +1,5 @@
 // Voorwaarden voor diensten + privacy, in vier talen. De Nederlandse tekst is de bron.
-// Cijfers tussen accolades komen uit data/diensten.json ({prijs}, {rondeprijs} en {weekprijs} worden bedragen).
+// Cijfers tussen accolades komen uit data/diensten.json ({prijs}, {rondeprijs} en {postprijs} worden bedragen).
 // Een alinea is een tekst; een lijst is een array. Wijzig je iets, zet dan ook VERSIE op vandaag.
 // LET OP: opgesteld zonder jurist. Laten nalezen voor ze online gaan.
 export const VERSIE = '2027-01-01';
@@ -8,7 +8,7 @@ export const VOORWAARDEN = {
   nl: {
     kort: [
       'Elke reel kost {prijs}, excl. btw: staand beeld, {breed} × {hoog} pixels, {van} tot {tot} seconden.',
-      'Elke week een reel kan vanaf {weekprijs} per maand, voor minstens {weekmaanden} maanden.',
+      'Elke week een reel kost ook {prijs} per reel. Posten wij hem voor u, dan komt er {postprijs} per film bij. U kunt altijd stoppen.',
       'U keurt eerst het idee goed. Daarna maken we de film.',
       'Fouten van ons herstellen we gratis. Daarnaast is één ronde bijsturen inbegrepen, binnen {dagen} dagen. Een extra ronde kost {rondeprijs}.',
       'Een ander idee is een nieuwe reel.',
@@ -22,7 +22,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Prijs en bestellen', tekst: [
         'Elke reel kost {prijs}, ook de eerste. Bij uw eerste reel zijn uw modellen inbegrepen. Voor volgende reels gebruiken we de modellen die we al hebben. Hebt u nieuwe modellen nodig, dan krijgt u daarvoor vooraf een prijs.',
-        'Elke week een reel kost vanaf {weekprijs} per maand: {weekreels} reels per maand, posten inbegrepen, voor minstens {weekmaanden} maanden. Hiervoor, en voor 3D-werelden en websites, krijgt u vooraf een voorstel met een vaste prijs. Een voorstel blijft 30 dagen geldig. Alle prijzen zijn zonder btw.',
+        'Wilt u elke week een reel, dan blijft de prijs {prijs} per reel, zonder minimumtermijn. Posten wij de film op uw kanalen, dan komt er {postprijs} per film bij. Voor 3D-werelden en websites krijgt u vooraf een voorstel met een vaste prijs. Een voorstel blijft 30 dagen geldig. Alle prijzen zijn zonder btw.',
         'We beginnen pas nadat u schriftelijk akkoord gaat. Een mail volstaat. Een datum voor de levering spreken we per opdracht af.',
       ] },
       { kop: 'Wat u krijgt bij een reel', tekst: [
@@ -55,7 +55,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Posten in uw naam', tekst: [
         'U geeft ons toegang via de beheerdersrol van het platform. Uw wachtwoord hebben we nooit nodig. Uw kanalen blijven van u. Er gaat niets online voor u het gezien en goedgekeurd hebt.',
-        'Reageren op berichten hoort er alleen bij als dat in het voorstel staat. Een vaste afspraak loopt minstens {weekmaanden} maanden. Daarna kunt u ze elke maand stopzetten, met één maand opzeg. Voor storingen of beslissingen van het platform zijn wij niet verantwoordelijk.',
+        'Reageren op berichten hoort er alleen bij als we dat vooraf afspreken. U kunt altijd stoppen, zonder opzegtermijn. Een film die u al besteld hebt, maken we af en rekenen we aan. Voor storingen of beslissingen van het platform zijn wij niet verantwoordelijk.',
       ] },
       { kop: '3D-werelden en websites', tekst: [
         'In het voorstel staat wat we bouwen, wat het kost, wat er per maand bij hoort en wanneer het klaar is. U stuurt op twee momenten bij: bij het eerste beeld van de ruimte en vlak voor de opening. Latere wijzigingen rekenen we apart, met een prijs vooraf.',
@@ -76,7 +76,7 @@ export const VOORWAARDEN = {
   fr: {
     kort: [
       'Chaque reel coûte {prijs}, hors TVA : format vertical, {breed} × {hoog} pixels, {van} à {tot} secondes.',
-      'Un reel chaque semaine est possible dès {weekprijs} par mois, pour {weekmaanden} mois minimum.',
+      'Un reel chaque semaine coûte aussi {prijs} par reel. Si nous le publions pour vous, c’est {postprijs} de plus par film. Vous pouvez arrêter à tout moment.',
       'Vous validez d’abord l’idée. Ensuite, nous réalisons le film.',
       'Nous corrigeons nos erreurs gratuitement. Une série de retouches est également incluse, sous {dagen} jours. Une série supplémentaire coûte {rondeprijs}.',
       'Une autre idée est un nouveau reel.',
@@ -90,7 +90,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Prix et commande', tekst: [
         'Chaque reel coûte {prijs}, même le premier. Vos modèles sont inclus dans votre premier reel. Pour les reels suivants, nous utilisons les modèles déjà créés. S’il vous faut de nouveaux modèles, vous en recevez le prix à l’avance.',
-        'Un reel chaque semaine coûte à partir de {weekprijs} par mois : {weekreels} reels par mois, publication incluse, pour {weekmaanden} mois minimum. Pour cette formule, ainsi que pour les mondes 3D et les sites web, vous recevez à l’avance une proposition à prix fixe. Une proposition reste valable 30 jours. Tous les prix s’entendent hors TVA.',
+        'Si vous voulez un reel chaque semaine, le prix reste {prijs} par reel, sans durée minimale. Si nous publions le film sur vos comptes, c’est {postprijs} de plus par film. Pour les mondes 3D et les sites web, vous recevez à l’avance une proposition à prix fixe. Une proposition reste valable 30 jours. Tous les prix s’entendent hors TVA.',
         'Nous ne commençons qu’après votre accord écrit. Un e-mail suffit. La date de livraison est convenue pour chaque commande.',
       ] },
       { kop: 'Ce que vous recevez pour un reel', tekst: [
@@ -123,7 +123,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Publier en votre nom', tekst: [
         'Vous nous donnez accès via le rôle d’administrateur de la plateforme. Nous n’avons jamais besoin de votre mot de passe. Vos comptes restent les vôtres. Rien n’est publié avant que vous ne l’ayez vu et approuvé.',
-        'Répondre aux messages n’est inclus que si la proposition le mentionne. Une formule régulière dure au moins {weekmaanden} mois. Ensuite, vous pouvez l’arrêter chaque mois, avec un mois de préavis. Nous ne sommes pas responsables des pannes ou des décisions de la plateforme.',
+        'Répondre aux messages n’est inclus que si nous en convenons à l’avance. Vous pouvez arrêter à tout moment, sans préavis. Un film déjà commandé est terminé et facturé. Nous ne sommes pas responsables des pannes ou des décisions de la plateforme.',
       ] },
       { kop: 'Mondes 3D et sites web', tekst: [
         'La proposition indique ce que nous construisons, le prix, les frais mensuels et la date de fin. Vous donnez vos remarques à deux moments : à la première image de l’espace et juste avant l’ouverture. Les changements ultérieurs sont facturés à part, à un prix communiqué à l’avance.',
@@ -144,7 +144,7 @@ export const VOORWAARDEN = {
   de: {
     kort: [
       'Jedes Reel kostet {prijs}, zzgl. MwSt.: Hochformat, {breed} × {hoog} Pixel, {van} bis {tot} Sekunden.',
-      'Jede Woche ein Reel gibt es ab {weekprijs} pro Monat, für mindestens {weekmaanden} Monate.',
+      'Jede Woche ein Reel kostet auch {prijs} pro Reel. Posten wir es für Sie, kommen {postprijs} pro Film dazu. Sie können jederzeit aufhören.',
       'Sie geben zuerst die Idee frei. Danach machen wir den Film.',
       'Unsere Fehler beheben wir kostenlos. Außerdem ist eine Korrekturrunde inklusive, innerhalb von {dagen} Tagen. Eine weitere Runde kostet {rondeprijs}.',
       'Eine andere Idee ist ein neues Reel.',
@@ -158,7 +158,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Preis und Bestellung', tekst: [
         'Jedes Reel kostet {prijs}, auch das erste. Beim ersten Reel sind Ihre Modelle enthalten. Für weitere Reels verwenden wir die vorhandenen Modelle. Brauchen Sie neue Modelle, erhalten Sie dafür vorab einen Preis.',
-        'Jede Woche ein Reel kostet ab {weekprijs} pro Monat: {weekreels} Reels pro Monat, Posten inklusive, für mindestens {weekmaanden} Monate. Dafür sowie für 3D-Welten und Websites erhalten Sie vorab ein Angebot mit festem Preis. Ein Angebot gilt 30 Tage. Alle Preise verstehen sich ohne MwSt.',
+        'Möchten Sie jede Woche ein Reel, bleibt der Preis {prijs} pro Reel, ohne Mindestlaufzeit. Posten wir den Film auf Ihren Kanälen, kommen {postprijs} pro Film dazu. Für 3D-Welten und Websites erhalten Sie vorab ein Angebot mit festem Preis. Ein Angebot gilt 30 Tage. Alle Preise verstehen sich ohne MwSt.',
         'Wir beginnen erst nach Ihrer schriftlichen Zustimmung. Eine E-Mail genügt. Den Liefertermin vereinbaren wir je Auftrag.',
       ] },
       { kop: 'Was Sie bei einem Reel bekommen', tekst: [
@@ -191,7 +191,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Posten in Ihrem Namen', tekst: [
         'Sie geben uns Zugang über die Administratorrolle der Plattform. Ihr Passwort brauchen wir nie. Ihre Kanäle bleiben Ihre. Nichts geht online, bevor Sie es gesehen und freigegeben haben.',
-        'Das Beantworten von Nachrichten gehört nur dazu, wenn es im Angebot steht. Eine laufende Vereinbarung gilt mindestens {weekmaanden} Monate. Danach können Sie sie monatlich beenden, mit einem Monat Frist. Für Störungen oder Entscheidungen der Plattform sind wir nicht verantwortlich.',
+        'Das Beantworten von Nachrichten gehört nur dazu, wenn wir das vorab vereinbaren. Sie können jederzeit aufhören, ohne Kündigungsfrist. Einen bereits bestellten Film stellen wir fertig und berechnen ihn. Für Störungen oder Entscheidungen der Plattform sind wir nicht verantwortlich.',
       ] },
       { kop: '3D-Welten und Websites', tekst: [
         'Im Angebot steht, was wir bauen, was es kostet, welche monatlichen Kosten anfallen und wann es fertig ist. Sie geben an zwei Punkten Rückmeldung: beim ersten Bild des Raums und kurz vor der Eröffnung. Spätere Änderungen berechnen wir gesondert, mit Preis vorab.',
@@ -212,7 +212,7 @@ export const VOORWAARDEN = {
   en: {
     kort: [
       'Every reel costs {prijs}, excl. VAT: upright, {breed} × {hoog} pixels, {van} to {tot} seconds.',
-      'A reel every week is possible from {weekprijs} per month, for at least {weekmaanden} months.',
+      'A reel every week also costs {prijs} per reel. If we post it for you, that is {postprijs} extra per film. You can stop at any time.',
       'You approve the idea first. Then we make the film.',
       'We fix our own mistakes free of charge. One round of changes is also included, within {dagen} days. An extra round costs {rondeprijs}.',
       'A different idea is a new reel.',
@@ -226,7 +226,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Price and ordering', tekst: [
         'Every reel costs {prijs}, including the first. Your models are included with your first reel. For later reels we use the models we already have. If you need new models, you get the price for those up front.',
-        'A reel every week costs from {weekprijs} per month: {weekreels} reels a month, posting included, for at least {weekmaanden} months. For this, and for 3D worlds and websites, you receive a proposal with a fixed price up front. A proposal is valid for 30 days. All prices exclude VAT.',
+        'If you want a reel every week, the price stays {prijs} per reel, with no minimum term. If we post the film on your channels, that is {postprijs} extra per film. For 3D worlds and websites, you receive a proposal with a fixed price up front. A proposal is valid for 30 days. All prices exclude VAT.',
         'We only start once you have agreed in writing. An email is enough. We agree a delivery date for each order.',
       ] },
       { kop: 'What you get with a reel', tekst: [
@@ -259,7 +259,7 @@ export const VOORWAARDEN = {
       ] },
       { kop: 'Posting on your behalf', tekst: [
         'You give us access through the platform’s admin role. We never need your password. Your channels stay yours. Nothing goes live before you have seen and approved it.',
-        'Replying to messages is only included if the proposal says so. You can stop a regular arrangement every month, with one month’s notice. We are not responsible for outages or decisions of the platform.',
+        'Replying to messages is only included if we agree on it beforehand. You can stop at any time, without notice. A film you have already ordered will be finished and invoiced. We are not responsible for outages or decisions of the platform.',
       ] },
       { kop: '3D worlds and websites', tekst: [
         'The proposal states what we build, what it costs, any monthly costs and when it will be ready. You give feedback at two points: at the first image of the space and just before opening. Later changes are charged separately, with the price up front.',

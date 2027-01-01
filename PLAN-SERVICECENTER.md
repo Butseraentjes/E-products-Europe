@@ -16,7 +16,7 @@ het **bewijs**, niet meer het onderwerp. Een bureau toont klanten; wij tonen eer
 | Dienst | Voor wie | Prijs op de site | Volgende stap voor de klant |
 |---|---|---|---|
 | **Een reel** | elke zaak met een product, een gezicht of een idee | **€ 100 per reel, ook de eerste** (modellen daarbij inbegrepen), excl. btw (Peter, 1 jan 2027) | idee doorsturen |
-| **Elke week een reel, door ons gepost** | wie er zelf geen tijd voor heeft | **vanaf € 595 per maand**: 4 reels, posten inbegrepen, minstens 3 maanden (Peter, 1 jan 2027) | aantal en kanalen doorgeven |
+| **Elke week een reel** | wie er zelf geen tijd voor heeft | **ook € 100 per reel**, zonder minimumtermijn; posten wij hem, dan € 25 per film erbij (Peter, 1 jan 2027) | aantal en kanalen doorgeven |
 | **Een ruimte in de 3D-stad** (we-kopen.be) | winkels die er snel bij willen zijn | vanaf-prijs van we-kopen.be | naar we-kopen.be of vraag stellen |
 | **Een eigen 3D-wereld** | merken, toonzalen, makers | prijs op maat | plannen of foto's doorsturen |
 | **Een website of webwinkel** | wie nog niets heeft | prijs op maat | vraag stellen |
@@ -78,4 +78,4 @@ facturen, rechten en afspraken. De meubeloffertes blijven per land bij de juiste
 ## Gekozen door Peter, 1 jan 2027
 
 - **Reels altijd zonder voice-over** (werkt niet goed, zeker niet in NL en BE): beeld, muziek, geluid en waar nodig korte tekst.
-- **Eerst klanten binnenhalen, instap zo laag mogelijk:** losse reel voorop, maandpakket is een kleine extra; één vaste prijs van € 100 per reel, ook voor de eerste. Geen tijdelijke actie: wie een maand later komt, mag zich niet bekocht voelen.
+- **Eerst klanten binnenhalen, instap zo laag mogelijk:** geen maandpakket meer; één vaste prijs van € 100 per reel, ook voor de eerste. Geen tijdelijke actie: wie een maand later komt, mag zich niet bekocht voelen.

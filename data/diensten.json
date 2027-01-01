@@ -15,10 +15,8 @@
     "_afspraken": "modellen, rondes en dagen: voorstel van 1 jan 2027, zie PLAN-SERVICECENTER.md punt 6"
   },
   "week": {
-    "weekprijs": 595,
-    "weekreels": 4,
-    "weekmaanden": 3,
-    "_week": "Peter, 1 jan 2027: vanaf 595 euro per maand voor 4 reels, posten inbegrepen, minstens 3 maanden. Excl. btw."
+    "postprijs": 25,
+    "_week": "Peter, 1 jan 2027: elke week een reel kost ook 100 euro per reel, zonder minimumtermijn. Posten wij hem, dan 25 euro per film erbij. Excl. btw. Het maandpakket van 595 euro is weg."
   },
   "wereld": {
     "stad_vanaf": 19,

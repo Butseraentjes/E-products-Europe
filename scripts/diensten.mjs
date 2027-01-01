@@ -156,8 +156,8 @@ export function maakDiensten(h) {
 
   // ── startpagina ─────────────────────────────────────────────────────────
   function startPagina(taal) {
-    const PRIJS = { reel: vast(prijs(D.reel.prijs, taal)), week: esc(`${t('prijs.vanaf', taal)} ${prijs(D.week.weekprijs, taal)}`), wereld: tt('prijs.maat', taal), web: tt('prijs.maat', taal) };
-    const BIJ = { reel: t('prijs.perreel', taal), week: t('prijs.permaand', taal) };
+    const PRIJS = { reel: vast(prijs(D.reel.prijs, taal)), week: vast(prijs(D.reel.prijs, taal)), wereld: tt('prijs.maat', taal), web: tt('prijs.maat', taal) };
+    const BIJ = { reel: t('prijs.perreel', taal), week: t('prijs.perreel', taal) };
     const MEER = { reel: url(taal, 'reels'), week: `${url(taal, 'reels')}#aanbod`, wereld: url(taal, 'wereld'), web: url(taal, 'winkels') };
     const keuzes = D.volgorde.map(
       (d, i) => `<li class="keuze">
@@ -440,7 +440,7 @@ ${vraagBlok(taal, { dienst: 'reel', titel: 'vraag.kop.reel', rechts: mailregel(t
       ${[
         rij(tt('pz.volgende', taal), tt('pz.volgende.tekst', taal), p(D.reel.prijs), tt('prijs.perreel', taal)),
         rij(tt('pz.ronde', taal), tt('pz.ronde.tekst', taal), p(D.reel.rondeprijs), tt('pz.perronde', taal)),
-        rij(tt('dienst.week', taal), tt('pz.week.tekst', taal), `<small>${tt('prijs.vanaf', taal)}</small> ${p(D.week.weekprijs)}`, tt('prijs.permaand', taal)),
+        rij(tt('dienst.week', taal), tt('pz.week.tekst', taal), p(D.reel.prijs), tt('prijs.perreel', taal)),
         rij(tt('pz.stad', taal), tt('pz.stad.tekst', taal), `<small>${tt('prijs.vanaf', taal)}</small> ${p(D.wereld.stad_vanaf)}`, tt('prijs.permaand', taal)),
         rij(tt('pz.maat', taal), tt('pz.maat.tekst', taal), `<span class="prijslijst__maat">${tt('prijs.maat', taal)}</span>`),
       ].join('\n      ')}
@@ -589,7 +589,7 @@ ${vraagBlok(taal, { dienst: 'wereld', titel: 'vraag.kop.wereld', vb: 'vraag.beri
 
   // ── voorwaarden en privacy ──────────────────────────────────────────────
   const vul = (s) => esc(s)
-    .replace(/\{(prijs|rondeprijs|weekprijs)\}/g, '§$1§')
+    .replace(/\{(prijs|rondeprijs|postprijs)\}/g, '§$1§')
     .replace(/\{(\w+)\}/g, (_, k) => (VARS[k] !== undefined ? String(VARS[k]) : `{${k}}`))
     .replace(/support@e-woodproducts\.com/g, `<a href="mailto:${MAIL}">${MAIL}</a>`);
 
